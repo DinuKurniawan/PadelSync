@@ -1,58 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PadelSync
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi klub padel berbasis Laravel + Inertia + Vue 3. Saat ini mencakup autentikasi (email/kata sandi dan Google OAuth), peran pengguna, serta area admin.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Registrasi, login, logout, verifikasi email, lupa/reset kata sandi, konfirmasi kata sandi.
+- Login dengan Google OAuth 2.0 (state anti-CSRF, verifikasi email Google, penautan akun berdasarkan email).
+- Peran `admin` dan `customer` (`App\Enums\UserRole`).
+- Area `/admin` hanya untuk admin, dijaga middleware `admin` (`EnsureUserIsAdmin`).
+- Halaman berbahasa Indonesia dengan UI kustom (Tailwind).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Komponen | Versi |
+|---|---|
+| PHP | ^8.3 |
+| Laravel | ^13.17 |
+| Inertia Laravel | ^2.0 |
+| Vue | ^3.4 |
+| Tailwind CSS | ^3.2 |
+| Vite | ^8.0 |
+| Database | SQLite (default) |
+| PHPUnit | ^12.5 |
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer run setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atau manual:
 
-## Contributing
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Konfigurasi Google OAuth
 
-## Code of Conduct
+Tambahkan ke `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```dotenv
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+```
 
-## Security Vulnerabilities
+Redirect URI harus terdaftar di Google Cloud Console.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Menjalankan
 
-## License
+```bash
+composer run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Akun hasil seeding
+
+```bash
+php artisan db:seed
+```
+
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Admin | `admin@padsync.test` | `password` |
+| Customer | `customer@padsync.test` | `password` |
+
+## ERD
+
+```mermaid
+erDiagram
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string google_id UK "nullable"
+        string role "admin | customer, indexed"
+        timestamp email_verified_at "nullable"
+        string password
+        string remember_token "nullable"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PASSWORD_RESET_TOKENS {
+        string email PK
+        string token
+        timestamp created_at "nullable"
+    }
+
+    SESSIONS {
+        string id PK
+        bigint user_id FK "nullable, indexed"
+        string ip_address "nullable"
+        text user_agent "nullable"
+        longtext payload
+        integer last_activity "indexed"
+    }
+
+    USERS ||--o{ SESSIONS : "memiliki sesi"
+    USERS ||--o| PASSWORD_RESET_TOKENS : "meminta reset (via email)"
+```
+
+Tabel infrastruktur framework (bukan domain): `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`.
+
+## Alur Autentikasi
+
+```mermaid
+flowchart TD
+    A[Pengunjung] --> B{Punya akun?}
+    B -- Belum --> C[Registrasi email]
+    B -- Sudah --> D[Login email + kata sandi]
+    B -- Sudah --> E[Lanjut dengan Google]
+
+    C --> C1[Kirim email verifikasi]
+    C1 --> F[Verifikasi email]
+    F --> G[Login]
+
+    D --> D1{Kredensial valid?}
+    D1 -- Tidak --> D2[Tampilkan error] --> D
+    D1 -- Ya --> G
+
+    E --> E1[Redirect ke Google + state]
+    E1 --> E2[Callback: tukar code jadi token]
+    E2 --> E3{State valid dan email terverifikasi?}
+    E3 -- Tidak --> E4[Redirect login + pesan error] --> D
+    E3 -- Ya --> E5{google_id atau email cocok?}
+    E5 -- Akun baru --> E6[Buat user, role customer]
+    E5 -- Akun lama --> E7[Tautkan google_id]
+    E6 --> G
+    E7 --> G
+
+    G --> H{Role user}
+    H -- admin --> I[/admin - Dashboard admin/]
+    H -- customer --> J[/dashboard - Dashboard member/]
+
+    D -. lupa kata sandi .-> K[Kirim tautan reset]
+    K --> L[Form reset dengan token]
+    L --> D
+```
+
+## Skema Rute
+
+| Method | URI | Middleware | Keterangan |
+|---|---|---|---|
+| GET | `/` | guest | Landing page |
+| GET | `/dashboard` | `auth`, `verified` | Dashboard member |
+| GET | `/admin` | `auth`, `verified`, `admin` | Dashboard admin |
+| GET | `/auth/google` | `guest` | Mulai OAuth Google |
+| GET | `/auth/google/callback` | `guest` | Callback OAuth Google |
+| GET/POST | `/login`, `/register` | `guest` | Autentikasi email |
+| GET/POST | `/forgot-password`, `/reset-password/{token}` | `guest` | Reset kata sandi |
+| GET/PATCH/DELETE | `/profile` | `auth` | Profil pengguna |
+
+## Pengujian
+
+```bash
+php artisan test --compact
+```
+
+Cakupan: `tests/Feature/GoogleAuthTest.php` (OAuth) dan `tests/Feature/AdminAccessTest.php` (otorisasi admin).
