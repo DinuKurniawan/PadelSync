@@ -1,14 +1,31 @@
+<div align="center">
+
 # PadelSync
 
-Aplikasi klub padel berbasis Laravel + Inertia + Vue 3. Saat ini mencakup autentikasi (email/kata sandi dan Google OAuth), peran pengguna, serta area admin.
+**Manajemen klub padel — booking lapangan, member, dan admin dalam satu dasbor.**
+
+[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![Inertia](https://img.shields.io/badge/Inertia.js-2.x-9553E9)](https://inertiajs.com/)
+[![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+</div>
+
+---
+
+Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3**, dengan autentikasi email/kata sandi maupun Google OAuth, pembagian peran `admin` dan `customer`, serta dua dasbor terpisah yang memakai design system kustom (palet ungu–pink, tipografi Instrument Serif + Figtree, grafik SVG tanpa dependensi tambahan).
 
 ## Fitur
 
-- Registrasi, login, logout, verifikasi email, lupa/reset kata sandi, konfirmasi kata sandi.
-- Login dengan Google OAuth 2.0 (state anti-CSRF, verifikasi email Google, penautan akun berdasarkan email).
-- Peran `admin` dan `customer` (`App\Enums\UserRole`).
-- Area `/admin` hanya untuk admin, dijaga middleware `admin` (`EnsureUserIsAdmin`).
-- Halaman berbahasa Indonesia dengan UI kustom (Tailwind).
+| Area | Fitur |
+|---|---|
+| Autentikasi | Registrasi, login, logout, verifikasi email, lupa/reset kata sandi, konfirmasi kata sandi |
+| Google OAuth | Login Google 2.0 dengan state anti-CSRF, verifikasi email, penautan akun via email |
+| Peran | `admin` dan `customer` (`App\Enums\UserRole`) |
+| Dasbor admin | Statistik booking, pendapatan, okupansi lapangan, komposisi member (data contoh) |
+| Dasbor member | Sesi mendatang, jam bermain, pengeluaran, rasio menang, tren performa (data contoh) |
+| UI | Tailwind kustom, komponen dasbor bersama (`StatCard`, `TrendChart`, `DonutChart`, `Sparkline`, `Panel`, `Avatar`), bahasa Indonesia |
 
 ## Stack
 
@@ -20,16 +37,18 @@ Aplikasi klub padel berbasis Laravel + Inertia + Vue 3. Saat ini mencakup autent
 | Vue | ^3.4 |
 | Tailwind CSS | ^3.2 |
 | Vite | ^8.0 |
+| Ziggy | ^2.7 |
 | Database | SQLite (default) |
 | PHPUnit | ^12.5 |
 
-## Instalasi
+## Mulai Cepat
 
 ```bash
 composer run setup
+composer run dev
 ```
 
-Atau manual:
+`setup` memasang dependensi, menyalin `.env`, membuat key, menjalankan migrasi, dan build aset. Atau manual:
 
 ```bash
 composer install
@@ -39,6 +58,19 @@ php artisan migrate
 npm install
 npm run build
 ```
+
+Buka `http://localhost:8000`.
+
+### Akun hasil seeding
+
+```bash
+php artisan db:seed
+```
+
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Admin | `admin@padsync.test` | `password` |
+| Customer | `customer@padsync.test` | `password` |
 
 ### Konfigurasi Google OAuth
 
@@ -52,22 +84,16 @@ GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
 
 Redirect URI harus terdaftar di Google Cloud Console.
 
-### Menjalankan
+## Struktur Halaman
 
-```bash
-composer run dev
-```
-
-### Akun hasil seeding
-
-```bash
-php artisan db:seed
-```
-
-| Peran | Email | Kata sandi |
+| Halaman | Komponen | Akses |
 |---|---|---|
-| Admin | `admin@padsync.test` | `password` |
-| Customer | `customer@padsync.test` | `password` |
+| Landing | `Pages/Public/Welcome.vue` | Publik |
+| Dasbor member | `Pages/User/Dashboard.vue` | `auth`, `verified` |
+| Dasbor admin | `Pages/Admin/Dashboard.vue` | `auth`, `verified`, `admin` |
+| Profil | `Pages/Profile/Edit.vue` | `auth` |
+
+Layout terautentikasi ada di `Layouts/AuthenticatedLayout.vue`; komponen dasbor di `resources/js/Components/`. Tema warna (`brand`, `accent`, `canvas`) didefinisikan di `tailwind.config.js`.
 
 ## ERD
 
@@ -148,8 +174,8 @@ flowchart TD
 | Method | URI | Middleware | Keterangan |
 |---|---|---|---|
 | GET | `/` | guest | Landing page |
-| GET | `/dashboard` | `auth`, `verified` | Dashboard member |
-| GET | `/admin` | `auth`, `verified`, `admin` | Dashboard admin |
+| GET | `/dashboard` | `auth`, `verified` | Dasbor member |
+| GET | `/admin` | `auth`, `verified`, `admin` | Dasbor admin |
 | GET | `/auth/google` | `guest` | Mulai OAuth Google |
 | GET | `/auth/google/callback` | `guest` | Callback OAuth Google |
 | GET/POST | `/login`, `/register` | `guest` | Autentikasi email |
@@ -163,3 +189,15 @@ php artisan test --compact
 ```
 
 Cakupan: `tests/Feature/GoogleAuthTest.php` (OAuth) dan `tests/Feature/AdminAccessTest.php` (otorisasi admin).
+
+## Format Kode
+
+```bash
+vendor/bin/pint --dirty --format agent
+```
+
+---
+
+<div align="center">
+<sub>Dibangun dengan Laravel, Inertia, Vue 3, dan Tailwind CSS.</sub>
+</div>
