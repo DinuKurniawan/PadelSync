@@ -14,7 +14,7 @@
 
 ---
 
-Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3**, dengan autentikasi email/kata sandi maupun Google OAuth, pembagian peran `admin` dan `customer`, serta dua dasbor terpisah yang memakai design system kustom (palet ungu–pink, tipografi Instrument Serif + Figtree, grafik SVG tanpa dependensi tambahan).
+Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3**, dengan autentikasi email/kata sandi maupun Google OAuth, pembagian peran `admin` dan `customer`, halaman publik (beranda, fasilitas, detail lapangan), serta dua dasbor terpisah yang memakai design system kustom (palet biru–hijau, tipografi Instrument Serif + Figtree, grafik SVG tanpa dependensi tambahan).
 
 ## Fitur
 
@@ -23,9 +23,10 @@ Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3**, dengan autentikasi e
 | Autentikasi | Registrasi, login, logout, verifikasi email, lupa/reset kata sandi, konfirmasi kata sandi |
 | Google OAuth | Login Google 2.0 dengan state anti-CSRF, verifikasi email, penautan akun via email |
 | Peran | `admin` dan `customer` (`App\Enums\UserRole`) |
+| Halaman publik | Beranda, daftar fasilitas, dan detail enam lapangan (`Court A`–`Court F`) dengan galeri serta spesifikasi |
 | Dasbor admin | Statistik booking, pendapatan, okupansi lapangan, komposisi member (data contoh) |
 | Dasbor member | Sesi mendatang, jam bermain, pengeluaran, rasio menang, tren performa (data contoh) |
-| UI | Tailwind kustom, komponen dasbor bersama (`StatCard`, `TrendChart`, `DonutChart`, `Sparkline`, `Panel`, `Avatar`), bahasa Indonesia |
+| UI | Tailwind kustom, navbar/footer publik, sidebar gelap, komponen dasbor bersama (`StatCard`, `TrendChart`, `DonutChart`, `Sparkline`, `Panel`, `Avatar`), bahasa Indonesia |
 
 ## Stack
 
@@ -89,11 +90,13 @@ Redirect URI harus terdaftar di Google Cloud Console.
 | Halaman | Komponen | Akses |
 |---|---|---|
 | Landing | `Pages/Public/Welcome.vue` | Publik |
+| Fasilitas | `Pages/Public/Facilities.vue` | Publik |
+| Detail lapangan | `Pages/Public/CourtDetail.vue` | Publik |
 | Dasbor member | `Pages/User/Dashboard.vue` | `auth`, `verified` |
 | Dasbor admin | `Pages/Admin/Dashboard.vue` | `auth`, `verified`, `admin` |
 | Profil | `Pages/Profile/Edit.vue` | `auth` |
 
-Layout terautentikasi ada di `Layouts/AuthenticatedLayout.vue`; komponen dasbor di `resources/js/Components/`. Tema warna (`brand`, `accent`, `canvas`) didefinisikan di `tailwind.config.js`.
+Layout terautentikasi ada di `Layouts/AuthenticatedLayout.vue`; komponen dasbor di `resources/js/Components/`, navbar/footer publik di `PublicNavbar.vue` dan `PublicFooter.vue`, data fasilitas di `resources/js/data/facilities.js`. Tema warna (`brand` biru, `accent` hijau, `canvas`, `status`) didefinisikan di `tailwind.config.js`; palet terdokumentasi di `docs/color-pallete/`.
 
 ## ERD
 
@@ -174,6 +177,8 @@ flowchart TD
 | Method | URI | Middleware | Keterangan |
 |---|---|---|---|
 | GET | `/` | guest | Landing page |
+| GET | `/fasilitas` | guest | Daftar fasilitas klub |
+| GET | `/lapangan/{court}` | guest | Detail lapangan (`court-a`–`court-f`) |
 | GET | `/dashboard` | `auth`, `verified` | Dasbor member |
 | GET | `/admin` | `auth`, `verified`, `admin` | Dasbor admin |
 | GET | `/auth/google` | `guest` | Mulai OAuth Google |
@@ -188,7 +193,7 @@ flowchart TD
 php artisan test --compact
 ```
 
-Cakupan: `tests/Feature/GoogleAuthTest.php` (OAuth) dan `tests/Feature/AdminAccessTest.php` (otorisasi admin).
+Cakupan: `tests/Feature/GoogleAuthTest.php` (OAuth), `tests/Feature/AdminAccessTest.php` (otorisasi admin), `tests/Feature/FacilitiesPageTest.php` (halaman fasilitas), dan `tests/Feature/CourtDetailPageTest.php` (detail lapangan + 404 slug tak dikenal).
 
 ## Format Kode
 

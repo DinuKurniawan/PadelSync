@@ -3,7 +3,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     points: { type: Array, required: true },
-    color: { type: String, default: '#6C46E0' },
+    color: { type: String, default: '#0052CC' },
 });
 
 const coords = computed(() => {

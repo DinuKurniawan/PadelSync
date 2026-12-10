@@ -11,10 +11,10 @@ defineProps({
 });
 
 const tones = {
-    violet: { chip: 'bg-brand-50 text-brand-600', spark: '#6C46E0' },
-    pink: { chip: 'bg-accent-50 text-accent-500', spark: '#EF4F9B' },
-    amber: { chip: 'bg-amber-50 text-amber-500', spark: '#F3B13B' },
-    emerald: { chip: 'bg-emerald-50 text-emerald-500', spark: '#2FBF71' },
+    violet: { chip: 'bg-brand-50 text-brand-500', spark: '#0052CC' },
+    pink: { chip: 'bg-status-booked text-status-booked-ink', spark: '#1E40AF' },
+    amber: { chip: 'bg-status-pending text-status-pending-ink', spark: '#92400E' },
+    emerald: { chip: 'bg-status-available text-status-available-ink', spark: '#166534' },
 };
 </script>
 
@@ -33,7 +33,7 @@ const tones = {
                 v-if="delta"
                 :class="[
                     'text-[11px] font-bold',
-                    trend === 'up' ? 'text-emerald-600' : 'text-rose-600',
+                    trend === 'up' ? 'text-accent-600' : 'text-rose-600',
                 ]"
             >
                 {{ trend === 'up' ? '▲' : '▼' }} {{ delta }}

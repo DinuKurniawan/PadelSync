@@ -70,18 +70,18 @@ const today = new Date().toLocaleDateString('id-ID', {
 
         <aside
             :class="[
-                'fixed inset-y-0 left-0 z-40 flex w-[272px] flex-col border-r border-slate-100 bg-white transition-transform duration-300 motion-reduce:transition-none lg:translate-x-0',
+                'fixed inset-y-0 left-0 z-40 flex w-[272px] flex-col border-r border-white/10 bg-slate-900 transition-transform duration-300 motion-reduce:transition-none lg:translate-x-0',
                 menuOpen ? 'translate-x-0' : '-translate-x-full',
             ]"
         >
             <div class="flex h-[76px] shrink-0 items-center gap-3 px-6">
                 <span
-                    class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-base font-extrabold text-white shadow-lg shadow-brand-500/25"
+                    class="grid h-10 w-10 place-items-center rounded-2xl bg-brand-500 text-base font-extrabold text-white shadow-lg shadow-brand-500/25"
                 >
                     P
                 </span>
                 <div class="leading-tight">
-                    <p class="text-[15px] font-extrabold tracking-tight text-slate-900">
+                    <p class="text-[15px] font-extrabold tracking-tight text-white">
                         PadelSync
                     </p>
                     <p class="text-[11px] font-medium text-slate-400">
@@ -90,7 +90,7 @@ const today = new Date().toLocaleDateString('id-ID', {
                 </div>
                 <button
                     type="button"
-                    class="ms-auto rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 lg:hidden"
+                    class="ms-auto rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
                     aria-label="Close menu"
                     @click="menuOpen = false"
                 >
@@ -110,10 +110,10 @@ const today = new Date().toLocaleDateString('id-ID', {
                     :href="item.href"
                     :method="item.method"
                     :class="[
-                        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300',
+                        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
                         item.active
-                            ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md shadow-brand-500/30'
-                            : 'text-slate-500 hover:bg-brand-50/70 hover:text-brand-700',
+                            ? 'bg-brand-500 text-white shadow-md shadow-brand-500/30'
+                            : 'text-slate-400 hover:bg-white/5 hover:text-white',
                     ]"
                 >
                     <svg
@@ -134,11 +134,11 @@ const today = new Date().toLocaleDateString('id-ID', {
                 </Link>
             </nav>
 
-            <div class="border-t border-slate-100 p-4">
-                <div class="flex items-center gap-3 rounded-2xl bg-canvas p-3">
+            <div class="border-t border-white/10 p-4">
+                <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-3">
                     <Avatar :name="user.name" />
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-[13px] font-semibold text-slate-900">
+                        <p class="truncate text-[13px] font-semibold text-white">
                             {{ user.name }}
                         </p>
                         <p class="truncate text-[11px] text-slate-400">
@@ -149,7 +149,7 @@ const today = new Date().toLocaleDateString('id-ID', {
                         :href="route('logout')"
                         method="post"
                         as="button"
-                        class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white hover:text-brand-600"
+                        class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
                         aria-label="Log out"
                     >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-4 w-4">

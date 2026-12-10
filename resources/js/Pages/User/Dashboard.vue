@@ -53,9 +53,9 @@ const stats = [
 ];
 
 const playSegments = [
-    { label: 'Ganda', value: 58, color: '#6C46E0' },
-    { label: 'Tunggal', value: 27, color: '#EF4F9B' },
-    { label: 'Kelas', value: 15, color: '#F3B13B' },
+    { label: 'Ganda', value: 58, color: '#0052CC' },
+    { label: 'Tunggal', value: 27, color: '#166534' },
+    { label: 'Kelas', value: 15, color: '#92400E' },
 ];
 
 const bookings = [
@@ -66,9 +66,9 @@ const bookings = [
 ];
 
 const statusStyles = {
-    Terkonfirmasi: 'bg-emerald-50 text-emerald-700',
-    Menunggu: 'bg-amber-50 text-amber-700',
-    Selesai: 'bg-slate-100 text-slate-500',
+    Terkonfirmasi: 'bg-status-available text-status-available-ink',
+    Menunggu: 'bg-status-pending text-status-pending-ink',
+    Selesai: 'bg-status-maintenance text-status-maintenance-ink',
 };
 
 const requests = [
@@ -78,8 +78,8 @@ const requests = [
 ];
 
 const chartSeries = [
-    { name: 'Sesi', color: '#6C46E0', points: [4, 6, 5, 9, 7, 12] },
-    { name: 'Jam', color: '#EF4F9B', points: [6, 9, 8, 14, 11, 18] },
+    { name: 'Sesi', color: '#0052CC', points: [4, 6, 5, 9, 7, 12] },
+    { name: 'Jam', color: '#166534', points: [6, 9, 8, 14, 11, 18] },
 ];
 
 const chartLabels = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -300,7 +300,7 @@ const favouriteCourts = [
                             </div>
                             <div class="mt-1.5 h-1.5 rounded-full bg-slate-100">
                                 <div
-                                    class="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-400"
+                                    class="h-full rounded-full bg-brand-500"
                                     :style="{ width: `${court.share}%` }"
                                 />
                             </div>
@@ -309,7 +309,7 @@ const favouriteCourts = [
 
                     <Link
                         :href="route('profile.edit')"
-                        class="mt-6 flex items-center justify-between rounded-2xl bg-canvas p-4 transition hover:bg-brand-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+                        class="mt-6 flex items-center justify-between rounded-2xl bg-canvas p-4 transition hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
                     >
                         <div>
                             <p class="text-xs font-bold text-slate-800">

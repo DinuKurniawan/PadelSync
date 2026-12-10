@@ -8,10 +8,10 @@ const props = defineProps({
 
 const palette = [
     'bg-brand-100 text-brand-700',
-    'bg-accent-100 text-accent-600',
-    'bg-emerald-100 text-emerald-700',
-    'bg-amber-100 text-amber-700',
-    'bg-sky-100 text-sky-700',
+    'bg-status-booked text-status-booked-ink',
+    'bg-status-available text-status-available-ink',
+    'bg-status-pending text-status-pending-ink',
+    'bg-status-maintenance text-status-maintenance-ink',
 ];
 
 const sizes = {

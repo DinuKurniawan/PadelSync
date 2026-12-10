@@ -37,6 +37,23 @@ const submit = () => {
         <Head title="Masuk" />
 
         <template #intro>
+            <Link
+                href="/"
+                class="mb-6 inline-flex self-start items-center gap-2 text-[13px] text-[#94A3B8] transition-colors hover:text-[#F1F5F9] focus-visible:text-[#06B6D4] focus-visible:outline-none"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12l7.5-7.5M4 12h17" />
+                </svg>
+                Kembali ke beranda
+            </Link>
             <h1 class="font-serif text-[clamp(34px,3.4vw,42px)] leading-[1.02] tracking-tight">
                 Kembali ke<br />
                 <em class="italic text-[#A3E635]">lapangan.</em>

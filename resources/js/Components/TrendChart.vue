@@ -58,7 +58,7 @@ const labelX = (index) =>
                 :x2="width - right"
                 :y1="line.y"
                 :y2="line.y"
-                stroke="#EEF0F6"
+                stroke="#F1F5F9"
                 stroke-dasharray="4 6"
             />
             <text

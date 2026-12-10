@@ -56,9 +56,9 @@ const stats = [
 ];
 
 const slotSegments = [
-    { label: 'Jam sibuk', value: 52, color: '#6C46E0' },
-    { label: 'Luar sibuk', value: 31, color: '#EF4F9B' },
-    { label: 'Akhir pekan', value: 17, color: '#F3B13B' },
+    { label: 'Jam sibuk', value: 52, color: '#0052CC' },
+    { label: 'Luar sibuk', value: 31, color: '#166534' },
+    { label: 'Akhir pekan', value: 17, color: '#92400E' },
 ];
 
 const bookings = [
@@ -70,9 +70,9 @@ const bookings = [
 ];
 
 const statusStyles = {
-    Lunas: 'bg-emerald-50 text-emerald-700',
-    Menunggu: 'bg-amber-50 text-amber-700',
-    Refund: 'bg-rose-50 text-rose-600',
+    Lunas: 'bg-status-booked text-status-booked-ink',
+    Menunggu: 'bg-status-pending text-status-pending-ink',
+    Refund: 'bg-status-maintenance text-status-maintenance-ink',
 };
 
 const requests = [
@@ -83,8 +83,8 @@ const requests = [
 ];
 
 const chartSeries = [
-    { name: 'Booking', color: '#6C46E0', points: [24, 30, 28, 38, 34, 46] },
-    { name: 'Pemain ulang', color: '#EF4F9B', points: [10, 14, 13, 19, 17, 24] },
+    { name: 'Booking', color: '#0052CC', points: [24, 30, 28, 38, 34, 46] },
+    { name: 'Pemain ulang', color: '#166534', points: [10, 14, 13, 19, 17, 24] },
 ];
 
 const chartLabels = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -313,7 +313,7 @@ const courts = [
                             </div>
                             <div class="mt-1.5 h-1.5 rounded-full bg-slate-100">
                                 <div
-                                    class="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-400"
+                                    class="h-full rounded-full bg-brand-500"
                                     :style="{ width: `${court.occupancy}%` }"
                                 />
                             </div>
@@ -325,7 +325,7 @@ const courts = [
                 </Panel>
 
                 <div
-                    class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-accent-500 p-6 text-white shadow-card xl:col-span-4"
+                    class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 p-6 text-white shadow-card xl:col-span-4"
                 >
                     <div
                         class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10"

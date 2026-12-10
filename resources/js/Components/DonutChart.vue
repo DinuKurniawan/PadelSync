@@ -31,7 +31,7 @@ const arcs = computed(() => {
 <template>
     <div class="relative h-36 w-36 shrink-0">
         <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" aria-hidden="true">
-            <circle cx="50" cy="50" :r="radius" fill="none" stroke="#F1F0F7" stroke-width="11" />
+            <circle cx="50" cy="50" :r="radius" fill="none" stroke="#F1F5F9" stroke-width="11" />
             <circle
                 v-for="arc in arcs"
                 :key="arc.label"
