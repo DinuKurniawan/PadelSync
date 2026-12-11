@@ -11,10 +11,10 @@ const links = [
     { label: 'Beranda', href: '/' },
     { label: 'Lapangan', href: '/#lapangan' },
     { label: 'Fasilitas', href: '/fasilitas' },
-    { label: 'Harga & Keanggotaan', href: '/#harga' },
-    { label: 'Pelatihan & Kelas', href: '/fasilitas#f-04' },
-    { label: 'Turnamen & Komunitas', href: '/#turnamen' },
-    { label: 'Tentang & FAQ', href: '/#tentang' },
+    { label: 'Harga & Keanggotaan', href: '/harga' },
+    { label: 'Pelatihan & Kelas', href: '/akademi' },
+    { label: 'Turnamen & Komunitas', href: '/event' },
+    { label: 'Tentang & FAQ', href: '/tentang' },
 ];
 </script>
 
@@ -25,11 +25,16 @@ const links = [
         <div
             class="relative mx-auto flex h-[72px] max-w-none items-center gap-6 px-4 sm:px-6 lg:px-8"
         >
-            <span
-                class="shrink-0 text-lg font-extrabold uppercase tracking-tight text-[#F8FAFC]"
+            <a
+                href="/"
+                class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
             >
-                Padel<span class="text-[#C6FF00]">Sync</span>
-            </span>
+                <img
+                    src="/images/brand/padelsync-lockup-horizontal-reversed.svg"
+                    alt="PadelSync"
+                    class="h-8 w-auto"
+                />
+            </a>
 
             <nav
                 class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 xl:flex"

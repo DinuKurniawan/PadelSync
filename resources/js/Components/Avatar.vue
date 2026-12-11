@@ -3,6 +3,7 @@ import { computed } from 'vue';
 
 const props = defineProps({
     name: { type: String, required: true },
+    src: { type: String, default: null },
     size: { type: String, default: 'md' },
 });
 
@@ -38,7 +39,14 @@ const tone = computed(
 </script>
 
 <template>
+    <img
+        v-if="src"
+        :src="src"
+        :alt="name"
+        :class="['shrink-0 rounded-full object-cover', sizes[size]]"
+    />
     <span
+        v-else
         :class="[
             'inline-grid shrink-0 place-items-center rounded-full font-semibold',
             sizes[size],

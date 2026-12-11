@@ -8,8 +8,9 @@ const contact = {
 
 const explore = [
     { label: 'Lapangan & fasilitas', href: '/fasilitas' },
-    { label: 'Harga & promo', href: '/#harga' },
-    { label: 'Coaching & akademi', href: '/fasilitas#f-04' },
+    { label: 'Harga & keanggotaan', href: '/harga' },
+    { label: 'Coaching & akademi', href: '/akademi' },
+    { label: 'Turnamen & komunitas', href: '/event' },
     { label: 'Lokasi & kontak', href: '/#tentang' },
 ];
 </script>
@@ -20,11 +21,12 @@ const explore = [
             class="mx-auto grid max-w-none gap-10 border-t border-white/10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8"
         >
             <div>
-                <a
-                    href="/"
-                    class="inline-block text-xl font-extrabold tracking-tight text-[#F8FAFC]"
-                >
-                    PADEL<span class="text-[#C6FF00]">SYNC</span>
+                <a href="/" class="inline-block">
+                    <img
+                        src="/images/brand/padelsync-lockup-horizontal-reversed.svg"
+                        alt="PadelSync"
+                        class="h-9 w-auto"
+                    />
                 </a>
                 <p class="mt-4 max-w-xs text-sm leading-relaxed">
                     Klub padel premium di Jakarta. Main, berkembang, dan

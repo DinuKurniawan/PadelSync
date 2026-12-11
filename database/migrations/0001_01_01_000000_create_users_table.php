@@ -15,7 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('phone')->nullable();
+            $table->string('photo_path')->nullable();
+            $table->string('dominant_hand', 10)->nullable();
             $table->string('role')->default('customer')->index();
+            $table->string('level')->default('beginner');
+            $table->boolean('is_active')->default(true);
+            $table->foreignId('membership_plan_id')->nullable();
+            $table->timestamp('membership_expires_at')->nullable();
+            $table->decimal('wallet_balance', 6, 1)->default(0);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

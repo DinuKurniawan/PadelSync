@@ -29,5 +29,10 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'role' => UserRole::Customer,
         ]);
+
+        $this->call(CourtSeeder::class);
+        $this->call(AddOnSeeder::class);
+        $this->call(CustomerSeeder::class);
+        $this->call(AcademySeeder::class);
     }
 }

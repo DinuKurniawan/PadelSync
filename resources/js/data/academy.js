@@ -1,0 +1,61 @@
+export const programs = [
+    {
+        code: 'P/01',
+        key: 'intro',
+        name: 'Intro to Padel',
+        audience: 'Dewasa pemula',
+        tagline: 'Dari servis pertama sampai rally panjang.',
+        description:
+            'Untuk yang belum pernah pegang raket padel. Empat sesi terstruktur dengan rasio satu coach untuk empat pemain, ditutup evaluasi level.',
+        duration: '4 sesi × 90 menit',
+        schedule: 'Sabtu 08.00 · Minggu 09.00',
+        price: 1200000,
+        unit: 'per program',
+        quota: 'Maks. 8 pemain',
+        syllabus: [
+            'Grip, stance, dan servis',
+            'Bandeja & volley dasar',
+            'Posisi ganda dan transisi net',
+            'Rally terarah + evaluasi',
+        ],
+    },
+    {
+        code: 'P/02',
+        key: 'junior',
+        name: 'Junior Academy',
+        audience: 'Usia 7 – 15 tahun',
+        tagline: 'Dua kelompok umur, satu jalur latihan.',
+        description:
+            'Kelas mingguan untuk anak. Kelompok 7–10 tahun fokus koordinasi, kelompok 11–15 tahun mulai pola pertandingan.',
+        duration: '8 sesi / bulan',
+        schedule: 'Sabtu & Minggu 08.00 – 10.00',
+        price: 1600000,
+        unit: 'per bulan',
+        quota: 'Maks. 10 anak',
+        syllabus: [
+            'Koordinasi & footwork',
+            'Teknik dasar dan servis',
+            'Mini match & aturan main',
+            'Laporan progres orang tua',
+        ],
+    },
+    {
+        code: 'P/03',
+        key: 'intensive',
+        name: 'Intensive Clinic',
+        audience: 'Intermediate – Advanced',
+        tagline: 'Teknik dan strategi untuk naik level.',
+        description:
+            'Klinik tematik tiga sesi. Tiap pekan satu tema, direkam untuk analisis video, lalu ditutup sesi match play terarah.',
+        duration: '3 sesi × 120 menit',
+        schedule: 'Rabu & Jumat 19.00',
+        price: 1500000,
+        unit: 'per klinik',
+        quota: 'Maks. 6 pemain',
+        syllabus: [
+            'Pola servis & return',
+            'Transisi net dan bertahan',
+            'Analisis video pertandingan',
+        ],
+    },
+];

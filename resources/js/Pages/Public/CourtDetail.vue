@@ -6,9 +6,13 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 const props = defineProps({
-    slug: {
-        type: String,
+    courtData: {
+        type: Object,
         required: true,
+    },
+    otherCourts: {
+        type: Array,
+        default: () => [],
     },
 });
 
@@ -61,106 +65,65 @@ const semiDescription =
 const outdoorDescription =
     'Lapangan terbuka dengan floodlight 400 lux yang menyala sejak sore. Angin dan langit jadi bagian permainan — favorit untuk sesi matahari terbenam.';
 
-const courts = {
-    'court-a': {
-        index: '01',
-        name: 'Court A',
-        type: 'Indoor AC',
-        image: '/images/court-indoor.jpg',
-        imageAlt:
-            'Court A PadelSync, lapangan padel indoor dengan turf biru, dinding kaca, dan bean bag di area tunggu',
-        imageCaption:
-            'Court A dari lounge — turf biru, kaca penuh, AC sepanjang hari.',
+const typeMeta = {
+    indoor: {
+        typeLabel: 'Indoor AC',
         description: indoorDescription,
         climate: 'AC penuh',
         lighting: 'LED 400 lux',
         ceiling: '6 m',
         photosKey: 'indoor',
-        price: { offpeak: 180000, peak: 240000, weekend: 260000 },
-    },
-    'court-b': {
-        index: '02',
-        name: 'Court B',
-        type: 'Indoor AC',
-        image: '/images/court-indoor.jpg',
         imageAlt:
-            'Court B PadelSync, lapangan padel indoor dengan turf biru dan dinding kaca',
+            'Lapangan padel indoor dengan turf biru, dinding kaca, dan bean bag di area tunggu',
         imageCaption:
-            'Court B dari lounge — turf biru, kaca penuh, AC sepanjang hari.',
-        description: indoorDescription,
-        climate: 'AC penuh',
-        lighting: 'LED 400 lux',
-        ceiling: '6 m',
-        photosKey: 'indoor',
-        price: { offpeak: 180000, peak: 240000, weekend: 260000 },
+            'Turf biru, kaca penuh, AC sepanjang hari.',
     },
-    'court-c': {
-        index: '03',
-        name: 'Court C',
-        type: 'Semi-Outdoor',
-        image: '/images/court-semi-outdoor.jpg',
-        imageAlt:
-            'Court C PadelSync, lapangan padel semi-outdoor beratap kanopi dengan turf biru',
-        imageCaption:
-            'Court C dari area tunggu — kanopi terbuka dengan sirkulasi udara.',
+    'semi-outdoor': {
+        typeLabel: 'Semi-Outdoor',
         description: semiDescription,
         climate: 'Kanopi & kipas',
         lighting: 'LED 350 lux',
         ceiling: '6 m',
         photosKey: 'semi',
-        price: { offpeak: 150000, peak: 200000, weekend: 220000 },
-    },
-    'court-d': {
-        index: '04',
-        name: 'Court D',
-        type: 'Semi-Outdoor',
-        image: '/images/court-semi-outdoor.jpg',
         imageAlt:
-            'Court D PadelSync, lapangan padel semi-outdoor beratap kanopi dengan turf biru',
+            'Lapangan padel semi-outdoor beratap kanopi dengan turf biru',
         imageCaption:
-            'Court D dari area tunggu — kanopi terbuka dengan sirkulasi udara.',
-        description: semiDescription,
-        climate: 'Kanopi & kipas',
-        lighting: 'LED 350 lux',
-        ceiling: '6 m',
-        photosKey: 'semi',
-        price: { offpeak: 150000, peak: 200000, weekend: 220000 },
+            'Kanopi terbuka dengan sirkulasi udara.',
     },
-    'court-e': {
-        index: '05',
-        name: 'Court E',
-        type: 'Outdoor',
-        image: '/images/court-outdoor.jpg',
-        imageAlt:
-            'Court E PadelSync, lapangan padel outdoor dikelilingi taman dengan turf biru',
-        imageCaption:
-            'Court E dari sisi taman — turf biru di bawah langit terbuka.',
+    outdoor: {
+        typeLabel: 'Outdoor',
         description: outdoorDescription,
         climate: 'Area terbuka & angin',
         lighting: 'Floodlight 400 lux',
         ceiling: 'Terbuka',
         photosKey: 'outdoor',
-        price: { offpeak: 120000, peak: 160000, weekend: 180000 },
-    },
-    'court-f': {
-        index: '06',
-        name: 'Court F',
-        type: 'Outdoor',
-        image: '/images/court-outdoor.jpg',
         imageAlt:
-            'Court F PadelSync, lapangan padel outdoor dikelilingi taman dengan turf biru',
-        imageCaption:
-            'Court F dari sisi taman — turf biru di bawah langit terbuka.',
-        description: outdoorDescription,
-        climate: 'Area terbuka & angin',
-        lighting: 'Floodlight 400 lux',
-        ceiling: 'Terbuka',
-        photosKey: 'outdoor',
-        price: { offpeak: 120000, peak: 160000, weekend: 180000 },
+            'Lapangan padel outdoor dikelilingi taman dengan turf biru',
+        imageCaption: 'Turf biru di bawah langit terbuka.',
     },
 };
 
-const court = computed(() => courts[props.slug] ?? courts['court-a']);
+const court = computed(() => {
+    const record = props.courtData;
+    const meta = typeMeta[record.type] ?? typeMeta.indoor;
+
+    return {
+        ...meta,
+        name: record.name,
+        slug: record.slug,
+        index: String(record.sort_order ?? 1).padStart(2, '0'),
+        type: meta.typeLabel,
+        image: record.image || '/images/court-indoor.avif',
+        description: record.description || meta.description,
+        status: record.status,
+        price: {
+            offpeak: record.price_offpeak,
+            peak: record.price_peak,
+            weekend: record.price_weekend,
+        },
+        rates: record.rates ?? [],
+    };
+});
 
 const courtLetter = computed(() => court.value.name.replace('Court', '').trim());
 
@@ -267,11 +230,27 @@ const isWeekend = computed(() => {
 const isFull = (time) =>
     (dateIndex.value * 3 + allTimes.indexOf(time) * 2) % 7 === 0;
 
-const freeSlotCount = computed(
-    () => allTimes.filter((time) => !isFull(time)).length,
+const isUnavailable = (time) => isUnderMaintenance.value || isFull(time);
+
+const freeSlotCount = computed(() =>
+    isUnderMaintenance.value
+        ? 0
+        : allTimes.filter((time) => !isFull(time)).length,
 );
 
 const priceFor = (time) => {
+    const dayType = isWeekend.value ? 'weekend' : 'weekday';
+    const override = court.value.rates.find((rate) => {
+        const start = String(rate.start_time).slice(0, 5);
+        const end = String(rate.end_time).slice(0, 5);
+
+        return rate.day_type === dayType && time >= start && time < end;
+    });
+
+    if (override) {
+        return Number(override.price);
+    }
+
     if (isWeekend.value) {
         return court.value.price.weekend;
     }
@@ -285,18 +264,35 @@ const selectedPrice = computed(() =>
     selectedTime.value ? priceFor(selectedTime.value) : null,
 );
 
+const canBook = computed(
+    () => Boolean(selectedTime.value) && !isUnderMaintenance.value,
+);
+
 const rupiah = (value) => `Rp ${Number(value).toLocaleString('id-ID')}`;
 
 const bookingAction = computed(() =>
     isLoggedIn.value ? route('dashboard') : route('login'),
 );
-
 const otherCourts = computed(() =>
-    Object.entries(courts)
-        .filter(([slug]) => slug !== props.slug)
-        .slice(0, 3)
-        .map(([slug, value]) => ({ slug, ...value })),
+    props.otherCourts.map((record) => {
+        const meta = typeMeta[record.type] ?? typeMeta.indoor;
+
+        return {
+            slug: record.slug,
+            index: String(record.sort_order ?? 1).padStart(2, '0'),
+            name: record.name,
+            type: meta.typeLabel,
+            ceiling: meta.ceiling,
+            price: {
+                offpeak: record.price_offpeak,
+                peak: record.price_peak,
+                weekend: record.price_weekend,
+            },
+        };
+    }),
 );
+
+const isUnderMaintenance = computed(() => court.value.status === 'maintenance');
 
 const selectDate = (iso) => {
     selectedDate.value = iso;
@@ -326,6 +322,22 @@ const selectDate = (iso) => {
                     </span>
                     <span class="hidden sm:inline"
                         >Jakarta · 06 lapangan · 07.00–23.00</span
+                    >
+                </div>
+            </div>
+
+            <!-- Maintenance notice -->
+            <div
+                v-if="isUnderMaintenance"
+                class="border-b border-[#92400E]/30 bg-[#FEF3C7]"
+            >
+                <div
+                    class="mx-auto flex max-w-none flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#92400E] sm:px-6 lg:px-8"
+                >
+                    <span class="font-bold">Perawatan</span>
+                    <span
+                        >Lapangan ini ditutup sementara. Jadwal booking dibuka
+                        kembali setelah perawatan selesai.</span
                     >
                 </div>
             </div>
@@ -459,7 +471,11 @@ const selectDate = (iso) => {
                                 <p
                                     class="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60"
                                 >
-                                    {{ freeSlotCount }} slot
+                                    {{
+                                        isUnderMaintenance
+                                            ? 'Perawatan'
+                                            : `${freeSlotCount} slot`
+                                    }}
                                 </p>
                             </div>
 
@@ -522,12 +538,12 @@ const selectDate = (iso) => {
                                             v-for="time in group.times"
                                             :key="time"
                                             type="button"
-                                            :disabled="isFull(time)"
+                                            :disabled="isUnavailable(time)"
                                             :aria-pressed="selectedTime === time"
-                                            :aria-label="`${time}. ${isFull(time) ? 'Penuh' : rupiah(priceFor(time))}`"
+                                            :aria-label="`${time}. ${isUnavailable(time) ? (isUnderMaintenance ? 'Perawatan' : 'Penuh') : rupiah(priceFor(time))}`"
                                             class="flex min-h-11 items-center justify-between gap-2 border px-2.5 py-1.5 text-left font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
                                             :class="
-                                                isFull(time)
+                                                isUnavailable(time)
                                                     ? 'cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]'
                                                     : selectedTime === time
                                                       ? 'border-[#0A192F] bg-[#C6FF00] text-[#0A192F] hover:border-[#0A192F]'
@@ -538,7 +554,7 @@ const selectDate = (iso) => {
                                             <span
                                                 class="text-[11px] font-bold"
                                                 :class="
-                                                    isFull(time)
+                                                    isUnavailable(time)
                                                         ? 'line-through'
                                                         : ''
                                                 "
@@ -546,8 +562,10 @@ const selectDate = (iso) => {
                                             >
                                             <span class="text-[8px] opacity-80">
                                                 {{
-                                                    isFull(time)
-                                                        ? 'Penuh'
+                                                    isUnavailable(time)
+                                                        ? isUnderMaintenance
+                                                            ? 'Tutup'
+                                                            : 'Penuh'
                                                         : rupiah(priceFor(time))
                                                 }}
                                             </span>
@@ -584,26 +602,26 @@ const selectDate = (iso) => {
 
                                     <a
                                         :href="
-                                            selectedTime
-                                                ? bookingAction
-                                                : undefined
+                                            canBook ? bookingAction : undefined
                                         "
-                                        :aria-disabled="!selectedTime"
-                                        :tabindex="selectedTime ? 0 : -1"
+                                        :aria-disabled="!canBook"
+                                        :tabindex="canBook ? 0 : -1"
                                         class="mt-3 flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
                                         :class="
-                                            selectedTime
+                                            canBook
                                                 ? 'bg-[#C6FF00] text-[#0A192F] hover:bg-[#d4ff33]'
                                                 : 'cursor-not-allowed border border-dashed border-[#0A192F]/35 text-[#64748B]'
                                         "
                                         @click="
-                                            !selectedTime && $event.preventDefault()
+                                            !canBook && $event.preventDefault()
                                         "
                                     >
                                         <span>{{
-                                            selectedTime
+                                            canBook
                                                 ? 'Kunci slot ini'
-                                                : 'Pilih jam dulu'
+                                                : isUnderMaintenance
+                                                  ? 'Sedang perawatan'
+                                                  : 'Pilih jam dulu'
                                         }}</span>
                                         <span aria-hidden="true">→</span>
                                     </a>

@@ -15,6 +15,7 @@ const tones = {
     pink: { chip: 'bg-status-booked text-status-booked-ink', spark: '#1E40AF' },
     amber: { chip: 'bg-status-pending text-status-pending-ink', spark: '#92400E' },
     emerald: { chip: 'bg-status-available text-status-available-ink', spark: '#166534' },
+    slate: { chip: 'bg-slate-100 text-slate-600', spark: '#475569' },
 };
 </script>
 

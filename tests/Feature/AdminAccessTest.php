@@ -17,6 +17,7 @@ class AdminAccessTest extends TestCase
         $customer = User::factory()->create(['role' => UserRole::Customer]);
 
         $this->actingAs($customer)->get('/admin')->assertForbidden();
+        $this->actingAs($customer)->get('/admin/bookings')->assertForbidden();
     }
 
     public function test_admin_can_access_admin_area(): void
@@ -29,6 +30,30 @@ class AdminAccessTest extends TestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Admin/Dashboard')
                 ->where('auth.user.role', 'admin')
+            );
+    }
+
+    public function test_admin_can_open_booking_schedule_page(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+        $this->actingAs($admin)
+            ->get('/admin/bookings')
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Admin/Bookings')
+            );
+    }
+
+    public function test_admin_can_open_finance_page(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+        $this->actingAs($admin)
+            ->get('/admin/finance')
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Admin/Finance')
             );
     }
 }

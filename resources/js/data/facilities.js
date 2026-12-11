@@ -6,7 +6,7 @@ export const facilities = [
         description:
             'Dua ruang ganti terpisah dengan 24 loker berkeypad dan enam shower air panas. Handuk bersih disiapkan tiap sesi, jadi kamu bisa datang langsung dari kantor.',
         detail: 'Ruang ganti pria dan wanita masing-masing punya 12 loker dua tingkat, bangku kayu panjang, cermin penuh, dan colokan untuk hair dryer. Shower dilengkapi sekat, rak sabun, dan pemanas air sentral supaya tidak pernah antre air dingin.',
-        image: '/images/facility-locker.jpg',
+        image: '/images/facility-locker.avif',
         width: 1400,
         height: 1083,
         alt: 'Deretan loker baja abu-abu di ruang ganti klub',
@@ -31,7 +31,7 @@ export const facilities = [
         description:
             'Resepsionis menyimpan raket dan bola siap pakai. Lupa sepatu? Sewa sepatu non-marking juga tersedia, tinggal bilang di meja depan.',
         detail: 'Stok raket pemula sampai kompetisi tersedia dalam tiga berat. Bola dijual per tube dan stok bola latihan selalu ada di dekat pintu lapangan. Nadah dan overgrip bisa dipasang di tempat, sekitar lima menit.',
-        image: '/images/facility-shop.jpg',
+        image: '/images/facility-shop.avif',
         width: 1400,
         height: 1051,
         alt: 'Raket padel bersandar di garis lapangan biru dengan bola di sampingnya',
@@ -56,7 +56,7 @@ export const facilities = [
         description:
             'Kafe kecil di sisi lapangan: kopi, air kelapa, dan makanan ringan. Meja panjangnya sering dipakai untuk rapat singkat atau menunggu giliran main.',
         detail: 'Meja panjang delapan orang menghadap lapangan indoor, dengan colokan di tiap sisi. Menu ringkas: espresso based, teh tubruk, air kelapa, roti panggang, dan buah potong. Pesanan bisa dibawa ke area tunggu lapangan.',
-        image: '/images/facility-cafe.jpg',
+        image: '/images/facility-cafe.avif',
         width: 1400,
         height: 933,
         alt: 'Interior kafe dengan meja panjang, langit-langit kayu, dan lampu gantung',
@@ -106,7 +106,7 @@ export const facilities = [
         description:
             'Area matras, foam roller, dan resistance band untuk pemanasan dan pendinginan. Fisioterapis tamu hadir setiap Selasa dan Kamis sore.',
         detail: 'Sudut tenang di ujung selasar barat dengan enam matras, dua foam roller, dan band tiga tingkat. Tersedia papan panduan pemanasan lima menit untuk pemain yang baru mulai.',
-        image: '/images/facility-recovery.jpg',
+        image: '/images/facility-recovery.avif',
         width: 1400,
         height: 935,
         alt: 'Kelas peregangan dengan matras di lantai kayu',
@@ -131,7 +131,7 @@ export const facilities = [
         description:
             'Dua lapangan indoor ber-AC, dua semi-outdoor, dua outdoor. Semua memakai turf dan kaca yang sama, jadi tempo permainan tidak berubah pindah lapangan.',
         detail: 'Setiap lapangan berukuran 10 × 20 m dengan kaca tempered 12 mm dan turf berpasir. Indoor memakai AC penuh, semi-outdoor memakai kanopi dan kipas, outdoor memakai floodlight 400 lux yang menyala sejak sore.',
-        image: '/images/court-indoor.jpg',
+        image: '/images/court-indoor.avif',
         width: 960,
         height: 636,
         alt: 'Lapangan padel indoor dengan turf biru dan dinding kaca',

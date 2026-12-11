@@ -6,6 +6,12 @@
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
+        <link rel="icon" href="/images/brand/icons/favicon.ico" sizes="any">
+        <link rel="icon" href="/images/brand/icons/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/images/brand/icons/apple-touch-icon.png">
+        <link rel="manifest" href="/images/brand/icons/site.webmanifest">
+        <meta name="theme-color" content="#0A192F">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800|instrument-serif:400,400i|ibm-plex-mono:400,500&display=swap" rel="stylesheet" />

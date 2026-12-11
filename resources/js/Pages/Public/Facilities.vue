@@ -4,6 +4,27 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import PublicFooter from '@/Components/PublicFooter.vue';
 import PublicNavbar from '@/Components/PublicNavbar.vue';
 import { facilities } from '@/data/facilities';
+import { defaultFacilities, defaultRules } from '@/data/site-content';
+
+const props = defineProps({
+    content: { type: Object, default: () => ({}) },
+});
+
+const facilityList = computed(() =>
+    facilities.map((facility) => {
+        const override = (props.content.facilities?.items ?? []).find(
+            (item) => item.code === facility.code,
+        );
+
+        return override ? { ...facility, ...override } : facility;
+    }),
+);
+
+const rules = computed(() =>
+    (props.content.rules?.items?.length ? props.content.rules.items : defaultRules).map(
+        (rule) => rule.title,
+    ),
+);
 
 const page = usePage();
 const isLoggedIn = computed(() => Boolean(page.props.auth?.user));
@@ -53,15 +74,6 @@ const hours = [
         note: 'Jadwal menyusul via WhatsApp',
         days: [],
     },
-];
-
-const rules = [
-    'Sepatu non-marking wajib di dalam lapangan.',
-    'Datang 10 menit sebelum slot; hitungan per jam.',
-    'Bawa handuk sendiri atau ambil di resepsionis.',
-    'Tidak makan di dalam lapangan — pakai area kafe.',
-    'Anak di bawah 12 tahun didampingi orang dewasa.',
-    'Pembatalan gratis sampai 6 jam sebelum jadwal.',
 ];
 
 const arrival = [
@@ -125,7 +137,7 @@ const arrival = [
                     class="mx-auto mt-10 max-w-none px-4 pb-10 sm:px-6 sm:pb-14 lg:px-8"
                 >
                     <img
-                        src="/images/court-indoor.jpg"
+                        src="/images/court-indoor.avif"
                         alt="Lapangan padel indoor PadelSync dengan turf biru, dinding kaca, dan area tunggu bean bag"
                         width="960"
                         height="636"
@@ -179,7 +191,7 @@ const arrival = [
                 <ul
                     class="mx-auto flex max-w-none gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden"
                 >
-                    <li v-for="f in facilities" :key="f.code" class="shrink-0">
+                    <li v-for="f in facilityList" :key="f.code" class="shrink-0">
                         <a
                             :href="'#f-' + f.code"
                             class="flex items-center gap-2 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6FF00]"
@@ -196,7 +208,7 @@ const arrival = [
             <!-- Entries -->
             <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
                 <article
-                    v-for="(facility, index) in facilities"
+                    v-for="(facility, index) in facilityList"
                     :id="'f-' + facility.code"
                     :key="facility.code"
                     class="scroll-mt-[150px] border-b border-white/15 py-12 last:border-b-0 lg:py-16"

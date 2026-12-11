@@ -66,8 +66,12 @@ defineProps({
             </div>
 
             <div class="flex flex-col px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
-                <Link href="/" class="font-serif text-[24px] leading-none outline-offset-4">
-                    PadelSync<span class="text-[#06B6D4]">.</span>
+                <Link href="/" class="inline-block outline-offset-4">
+                    <img
+                        src="/images/brand/padelsync-lockup-horizontal-reversed.svg"
+                        alt="PadelSync"
+                        class="h-9 w-auto"
+                    />
                 </Link>
 
                 <div class="flex flex-1 flex-col justify-center py-10">

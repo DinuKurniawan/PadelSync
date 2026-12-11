@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>PadelSync app icon</title>
+  <rect width="256" height="256"  fill="#0A192F"/>
+  <g transform="translate(40.96 40.96) scale(0.68)">
+    <rect x="64" y="22" width="128" height="212" rx="34" stroke="#FFFFFF" stroke-width="24"/>
+    <path d="M76 128h24M156 128h24" stroke="#FFFFFF" stroke-width="24"/>
+    <circle cx="128" cy="128" r="32" fill="#C6FF00"/>
+  </g>
+</svg>

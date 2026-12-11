@@ -4,6 +4,17 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import PublicFooter from '@/Components/PublicFooter.vue';
 import PublicNavbar from '@/Components/PublicNavbar.vue';
 import { facilities } from '@/data/facilities';
+import { defaultBanner, defaultHero } from '@/data/site-content';
+
+const props = defineProps({
+    content: { type: Object, default: () => ({}) },
+});
+
+const hero = computed(() => ({ ...defaultHero, ...(props.content.hero ?? {}) }));
+const promoBanner = computed(() => ({
+    ...defaultBanner,
+    ...(props.content.banner ?? {}),
+}));
 
 const page = usePage();
 const isLoggedIn = computed(() => Boolean(page.props.auth?.user));
@@ -26,7 +37,7 @@ const courts = [
         slug: 'court-a',
         name: 'Court A',
         type: 'Indoor AC',
-        image: '/images/court-indoor.jpg',
+        image: '/images/court-indoor.avif',
         slots: [
             { time: '16:00', free: true },
             { time: '17:00', free: false },
@@ -37,7 +48,7 @@ const courts = [
         slug: 'court-b',
         name: 'Court B',
         type: 'Indoor AC',
-        image: '/images/court-indoor.jpg',
+        image: '/images/court-indoor.avif',
         slots: [
             { time: '16:00', free: false },
             { time: '17:00', free: true },
@@ -48,7 +59,7 @@ const courts = [
         slug: 'court-c',
         name: 'Court C',
         type: 'Semi-Outdoor',
-        image: '/images/court-semi-outdoor.jpg',
+        image: '/images/court-semi-outdoor.avif',
         slots: [
             { time: '16:00', free: true },
             { time: '17:00', free: true },
@@ -59,7 +70,7 @@ const courts = [
         slug: 'court-d',
         name: 'Court D',
         type: 'Semi-Outdoor',
-        image: '/images/court-semi-outdoor.jpg',
+        image: '/images/court-semi-outdoor.avif',
         slots: [
             { time: '16:00', free: true },
             { time: '17:00', free: false },
@@ -70,7 +81,7 @@ const courts = [
         slug: 'court-e',
         name: 'Court E',
         type: 'Outdoor',
-        image: '/images/court-outdoor.jpg',
+        image: '/images/court-outdoor.avif',
         slots: [
             { time: '16:00', free: false },
             { time: '17:00', free: true },
@@ -81,7 +92,7 @@ const courts = [
         slug: 'court-f',
         name: 'Court F',
         type: 'Outdoor',
-        image: '/images/court-outdoor.jpg',
+        image: '/images/court-outdoor.avif',
         slots: [
             { time: '16:00', free: true },
             { time: '17:00', free: true },
@@ -138,17 +149,22 @@ function scrollToAvailability() {
     <div class="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
         <PublicNavbar />
 
+        <a
+            v-if="promoBanner.enabled"
+            :href="promoBanner.href"
+            class="flex items-center justify-center gap-2 bg-[#C6FF00] px-4 py-2.5 text-center text-[12px] font-bold text-[#0A192F] transition-colors hover:bg-[#d4ff33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A192F]"
+        >
+            <span>{{ promoBanner.text }}</span>
+            <span aria-hidden="true">→</span>
+        </a>
+
         <!-- Hero -->
         <section
             class="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden bg-[#0A192F] text-[#F8FAFC]"
         >
             <picture class="pointer-events-none absolute inset-0 block">
-                <source
-                    media="(max-width: 767px)"
-                    srcset="https://images.pexels.com/photos/37978215/pexels-photo-37978215.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                />
                 <img
-                    src="https://images.pexels.com/photos/17299530/pexels-photo-17299530.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                    :src="hero.image"
                     alt="Lapangan padel biru PadelSync dengan raket dan bola"
                     class="h-full w-full object-cover object-center"
                     loading="eager"
@@ -176,23 +192,21 @@ function scrollToAvailability() {
                         class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[#C6FF00]"
                     >
                         <span class="h-px w-8 bg-[#C6FF00]"></span>
-                        Jakarta / Indonesia
+                        {{ hero.eyebrow }}
                     </p>
 
                     <h1
                         class="mt-5 text-[clamp(2.9rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.03em]"
                     >
-                        Play.<br />
-                        Compete.<br />
-                        <span class="text-[#C6FF00]">Connect.</span>
+                        {{ hero.line1 }}<br />
+                        {{ hero.line2 }}<br />
+                        <span class="text-[#C6FF00]">{{ hero.line3 }}</span>
                     </h1>
 
                     <p
                         class="mt-6 max-w-md text-[15px] leading-relaxed text-[#CBD5E1]"
                     >
-                        Klub padel premium dengan enam lapangan standar
-                        turnamen, coaching bersertifikat, dan komunitas yang
-                        main setiap hari. Satu tempat untuk semuanya.
+                        {{ hero.description }}
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
