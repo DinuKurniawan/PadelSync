@@ -6,15 +6,21 @@ const page = usePage();
 const user = computed(() => page.props.auth.user);
 const menuOpen = ref(false);
 
+const currentPath = computed(() => page.url.split('?')[0].split('#')[0]);
+const isActive = (href) =>
+    !href.includes('#') &&
+    (currentPath.value === href ||
+        (href !== '/' && currentPath.value.startsWith(href)));
+
 // shortcut: hash links, swap for route() once these public pages exist
 const links = [
     { label: 'Beranda', href: '/' },
     { label: 'Lapangan', href: '/#lapangan' },
     { label: 'Fasilitas', href: '/fasilitas' },
-    { label: 'Harga & Keanggotaan', href: '/harga' },
-    { label: 'Pelatihan & Kelas', href: '/akademi' },
-    { label: 'Turnamen & Komunitas', href: '/event' },
-    { label: 'Tentang & FAQ', href: '/tentang' },
+    { label: 'Harga', href: '/harga' },
+    { label: 'Akademi', href: '/akademi' },
+    { label: 'Event', href: '/event' },
+    { label: 'Tentang', href: '/tentang' },
 ];
 </script>
 
@@ -23,7 +29,7 @@ const links = [
         class="sticky top-0 z-50 border-b border-white/10 bg-[#0A192F]/90 backdrop-blur"
     >
         <div
-            class="relative mx-auto flex h-[72px] max-w-none items-center gap-6 px-4 sm:px-6 lg:px-8"
+            class="relative mx-auto flex h-[72px] max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8"
         >
             <a
                 href="/"
@@ -37,14 +43,20 @@ const links = [
             </a>
 
             <nav
-                class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 xl:flex"
+                class="mx-auto hidden items-center gap-2 xl:flex"
                 aria-label="Menu utama"
             >
                 <a
                     v-for="link in links"
                     :key="link.label"
                     :href="link.href"
-                    class="whitespace-nowrap px-3 py-2 text-[13px] font-medium text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#C6FF00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
+                    class="whitespace-nowrap px-3 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
+                    :class="
+                        isActive(link.href)
+                            ? 'bg-white/5 text-[#C6FF00]'
+                            : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#C6FF00]'
+                    "
+                    :aria-current="isActive(link.href) ? 'page' : undefined"
                 >
                     {{ link.label }}
                 </a>
@@ -108,7 +120,13 @@ const links = [
                 v-for="link in links"
                 :key="link.label"
                 :href="link.href"
-                class="block px-6 py-3 text-[14px] font-medium text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#C6FF00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6FF00]"
+                class="block px-6 py-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6FF00]"
+                :class="
+                    isActive(link.href)
+                        ? 'bg-white/5 text-[#C6FF00]'
+                        : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#C6FF00]'
+                "
+                :aria-current="isActive(link.href) ? 'page' : undefined"
                 @click="menuOpen = false"
             >
                 {{ link.label }}

@@ -89,7 +89,7 @@ const routineSchedule = [
 <template>
     <Head title="Turnamen & komunitas" />
 
-    <div class="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div class="events-shell min-h-screen bg-[#F8FAFC] text-[#0F172A]">
         <PublicNavbar />
 
         <main>
@@ -98,7 +98,7 @@ const routineSchedule = [
                 class="flex border-b border-[#0A192F]/15 bg-[#C6FF00] text-[#0A192F]"
             >
                 <p
-                    class="relative z-10 flex shrink-0 items-center gap-2 border-r border-[#0A192F]/20 px-4 font-mono text-[9px] font-bold uppercase tracking-[0.18em] sm:px-6"
+                    class="relative z-10 flex shrink-0 items-center gap-2 border-r border-[#0A192F]/20 px-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] sm:px-6"
                 >
                     <span
                         class="inline-block h-1.5 w-1.5 bg-[#0A192F]"
@@ -116,7 +116,7 @@ const routineSchedule = [
                             <span
                                 v-for="item in tickerItems"
                                 :key="item"
-                                class="flex shrink-0 items-center gap-3 whitespace-nowrap px-4 font-mono text-[9px] uppercase tracking-[0.14em]"
+                                class="flex shrink-0 items-center gap-3 whitespace-nowrap px-4 font-mono text-[11px] uppercase tracking-[0.14em]"
                             >
                                 {{ item }}
                                 <span class="text-[#0A192F]/40">+</span>
@@ -128,13 +128,13 @@ const routineSchedule = [
 
             <!-- Hero -->
             <section class="border-b border-[#0A192F]/10 bg-[#F8FAFC]">
-                <div class="mx-auto grid max-w-none lg:grid-cols-12">
+                <div class="mx-auto grid max-w-7xl lg:grid-cols-12">
                     <div
-                        class="px-4 pt-10 pb-12 sm:px-6 lg:col-span-7 lg:px-8 lg:pt-14 lg:pb-16"
+                        class="px-4 pt-12 pb-14 sm:px-6 lg:col-span-7 lg:px-8 lg:pt-16 lg:pb-20"
                     >
                         <nav
                             aria-label="Breadcrumb"
-                            class="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#64748B]"
+                            class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]"
                         >
                             <Link href="/" class="hover:text-[#0052CC]"
                                 >Beranda</Link
@@ -146,50 +146,51 @@ const routineSchedule = [
                         </nav>
 
                         <p
-                            class="mt-10 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#0052CC]"
+                            class="mt-12 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#0052CC]"
                         >
                             <span class="h-px w-8 bg-[#0052CC]"></span>
                             {{ season.label }}
                         </p>
 
                         <h1
-                            class="mt-5 text-[clamp(2.9rem,7.4vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.055em]"
+                            class="mt-6 text-[clamp(2.5rem,6vw,4rem)] font-black uppercase leading-[1.02] tracking-[-0.03em]"
                         >
                             Mabar tiap<br />
                             minggu<span class="text-[#0052CC]">.</span><br />
                             <span class="inline-block bg-[#C6FF00] px-[0.06em]"
-                                >Piala</span
+                                >Piala tiap<br />bulan<span
+                                    class="text-[#0052CC]"
+                                    >.</span
+                                ></span
                             >
-                            tiap<br />
-                            bulan<span class="text-[#0052CC]">.</span>
                         </h1>
 
                         <p
-                            class="mt-7 max-w-md text-sm leading-relaxed text-[#475569]"
+                            class="mt-8 max-w-md text-[15px] leading-relaxed text-[#475569] sm:text-base"
                         >
                             Open play individu tiap pekan, turnamen berjenjang
                             tiap bulan. Tanpa partner? Kami yang acak.
                             Klasemen diperbarui setelah setiap final.
                         </p>
 
-                        <div class="mt-8 flex flex-wrap gap-3">
+                        <div class="mt-10 flex flex-wrap gap-3">
                             <a
                                 href="#mabar"
-                                class="inline-flex items-center gap-2 bg-[#C6FF00] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:bg-[#d4ff33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                class="inline-flex items-center gap-2 bg-[#C6FF00] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:bg-[#d4ff33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
                             >
                                 Daftar open play
                                 <span aria-hidden="true">↓</span>
                             </a>
                             <a
                                 href="#turnamen"
-                                class="inline-flex items-center gap-2 border border-[#0A192F]/25 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:border-[#0052CC] hover:text-[#0052CC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                class="inline-flex items-center gap-2 border border-[#0A192F]/25 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:border-[#0052CC] hover:text-[#0052CC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
                             >
                                 Kalender turnamen
                             </a>
                         </div>
 
                         <p
-                            class="mt-6 font-mono text-[9px] uppercase tracking-[0.14em] text-[#64748B]"
+                            class="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]"
                         >
                             Individu · tanpa partner · raket tersedia
                         </p>
@@ -202,27 +203,27 @@ const routineSchedule = [
                             class="flex items-center justify-between bg-[#C6FF00] px-5 py-3 text-[#0A192F]"
                         >
                             <span
-                                class="font-mono text-[9px] font-bold uppercase tracking-[0.2em]"
+                                class="font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
                                 >Season pass</span
                             >
                             <span
-                                class="font-mono text-[9px] uppercase tracking-[0.16em]"
+                                class="font-mono text-[11px] uppercase tracking-[0.16em]"
                                 >{{ season.period }}</span
                             >
                         </div>
 
-                        <figure>
+                        <figure class="flex flex-col gap-4 px-5 py-5">
                             <img
                                 src="/images/court-indoor.avif"
                                 alt="Lapangan padel indoor PadelSync dengan turf biru dan dinding kaca"
                                 width="960"
                                 height="636"
-                                class="block h-auto w-full"
+                                class="mx-auto block h-auto w-full max-w-[340px]"
                                 loading="eager"
                                 decoding="async"
                             />
                             <figcaption
-                                class="flex flex-wrap justify-between gap-2 border-y border-white/15 bg-[#0A192F] px-5 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45"
+                                class="flex flex-wrap justify-between gap-2 border-y border-white/15 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60"
                             >
                                 <span>Court A · sesi malam</span>
                                 <span>Lampu 400 lux</span>
@@ -241,7 +242,7 @@ const routineSchedule = [
                                     {{ fact.value }}
                                 </p>
                                 <p
-                                    class="mt-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-white/45"
+                                    class="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white/60"
                                 >
                                     {{ fact.label }}
                                 </p>
@@ -252,13 +253,13 @@ const routineSchedule = [
                             class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4"
                         >
                             <p
-                                class="font-mono text-[8px] uppercase tracking-[0.12em] text-white/40"
+                                class="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60"
                             >
                                 Berlaku untuk open play & turnamen
                             </p>
                             <a
                                 href="#mabar"
-                                class="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#C6FF00] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
+                                class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#C6FF00] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
                             >
                                 Pilih sesi
                                 <span aria-hidden="true">↓</span>
@@ -271,27 +272,27 @@ const routineSchedule = [
             <!-- Open play -->
             <section
                 id="mabar"
-                class="scroll-mt-16 py-16 sm:py-20"
+                class="scroll-mt-24 py-16 sm:py-20"
             >
-                <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div
                         class="grid gap-6 border-b-2 border-[#0A192F] pb-7 lg:grid-cols-[1fr_0.7fr] lg:items-end"
                     >
                         <div>
                             <p
-                                class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#0052CC]"
+                                class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#0052CC]"
                             >
                                 01 — Open play / mabar
                             </p>
                             <h2
-                                class="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.03em] sm:text-5xl"
+                                class="mt-3 text-[28px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-4xl"
                             >
                                 Datang sendiri,<br />
                                 bawa pulang poin.
                             </h2>
                         </div>
                         <p
-                            class="max-w-sm text-sm leading-relaxed text-[#475569] lg:justify-self-end lg:pb-1"
+                            class="max-w-sm text-[15px] leading-relaxed text-[#475569] lg:justify-self-end lg:pb-1 sm:text-base"
                         >
                             Format Americano dan Mexicano: pasangan diacak tiap
                             ronde, jadi tidak perlu membawa partner. Cukup pilih
@@ -300,14 +301,14 @@ const routineSchedule = [
                     </div>
 
                     <div
-                        class="flex flex-wrap items-center justify-between gap-4 py-5"
+                        class="flex flex-wrap items-center justify-between gap-4 py-6"
                     >
-                        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter level open play">
+                        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter level open play">
                             <button
                                 v-for="level in levelFilters"
                                 :key="level"
                                 type="button"
-                                class="border px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                class="inline-flex min-h-11 items-center border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
                                 :class="
                                     activeLevel === level
                                         ? 'border-[#0A192F] bg-[#0A192F] text-[#C6FF00]'
@@ -320,7 +321,7 @@ const routineSchedule = [
                             </button>
                         </div>
                         <p
-                            class="font-mono text-[9px] uppercase tracking-[0.14em] text-[#64748B]"
+                            class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]"
                         >
                             {{ filteredSessions.length }} sesi mendatang
                         </p>
@@ -330,11 +331,11 @@ const routineSchedule = [
                         <article
                             v-for="session in filteredSessions"
                             :key="session.id"
-                            class="grid gap-y-4 border-b border-[#E2E8F0] px-1 py-6 transition-colors hover:bg-white sm:px-3 lg:grid-cols-[90px_1.45fr_0.6fr_0.9fr_auto] lg:items-center lg:gap-6"
+                            class="grid gap-y-5 border-b border-[#E2E8F0] px-1 py-7 transition-colors hover:bg-white sm:px-3 lg:grid-cols-[92px_1.45fr_0.6fr_0.9fr_auto] lg:items-center lg:gap-8"
                         >
                             <div class="flex items-baseline gap-2 lg:block">
                                 <p
-                                    class="font-mono text-[9px] uppercase tracking-[0.16em] text-[#0052CC]"
+                                    class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0052CC]"
                                 >
                                     {{ session.day }}
                                 </p>
@@ -344,7 +345,7 @@ const routineSchedule = [
                                     {{ session.date }}
                                 </p>
                                 <p
-                                    class="font-mono text-[9px] uppercase tracking-[0.12em] text-[#64748B]"
+                                    class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#64748B]"
                                 >
                                     {{ session.month }}
                                 </p>
@@ -353,23 +354,23 @@ const routineSchedule = [
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h3
-                                        class="text-xl font-extrabold uppercase leading-none tracking-tight"
+                                        class="text-[20px] font-extrabold uppercase leading-none tracking-tight sm:text-[22px]"
                                     >
                                         {{ session.name }}
                                     </h3>
                                     <span
-                                        class="border border-[#0A192F]/20 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#475569]"
+                                        class="border border-[#0A192F]/20 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#475569]"
                                     >
                                         {{ session.format }}
                                     </span>
                                 </div>
                                 <p
-                                    class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]"
+                                    class="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B]"
                                 >
                                     {{ session.time }} · {{ session.court }}
                                 </p>
                                 <p
-                                    class="mt-2 max-w-md text-[12px] leading-relaxed text-[#475569]"
+                                    class="mt-2.5 max-w-md text-[13px] leading-relaxed text-[#475569]"
                                 >
                                     {{ session.note }}
                                 </p>
@@ -377,12 +378,12 @@ const routineSchedule = [
 
                             <div>
                                 <p
-                                    class="font-mono text-[8px] uppercase tracking-[0.12em] text-[#94A3B8] lg:hidden"
+                                    class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] lg:hidden"
                                 >
                                     Level
                                 </p>
                                 <span
-                                    class="mt-1 inline-block border border-[#0052CC]/30 bg-white px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#0052CC]"
+                                    class="mt-1 inline-block border border-[#0052CC]/30 bg-white px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#0052CC]"
                                 >
                                     {{ session.level }}
                                 </span>
@@ -391,18 +392,18 @@ const routineSchedule = [
                             <div>
                                 <div class="flex items-baseline justify-between gap-2">
                                     <p
-                                        class="font-mono text-[10px] font-bold uppercase tracking-[0.08em]"
+                                        class="font-mono text-[11px] font-bold uppercase tracking-[0.08em]"
                                     >
                                         {{ slotsLeft(session) }} slot tersisa
                                     </p>
                                     <p
-                                        class="font-mono text-[9px] tabular-nums text-[#64748B]"
+                                        class="font-mono text-[11px] tabular-nums text-[#64748B]"
                                     >
                                         {{ session.booked }}/{{ session.quota }}
                                     </p>
                                 </div>
                                 <div
-                                    class="mt-1.5 h-1 w-full max-w-[160px] bg-[#E2E8F0]"
+                                    class="mt-2 h-1 w-full max-w-[160px] bg-[#E2E8F0]"
                                 >
                                     <div
                                         class="h-full bg-[#0052CC]"
@@ -415,7 +416,7 @@ const routineSchedule = [
                                     ></div>
                                 </div>
                                 <p
-                                    class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#64748B]"
+                                    class="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B]"
                                 >
                                     {{ rupiah(session.price) }} / orang
                                 </p>
@@ -425,7 +426,7 @@ const routineSchedule = [
                                 :href="sessionLink(session)"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center gap-2 justify-self-start border border-[#0A192F] px-4 py-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#0A192F] transition-colors hover:bg-[#0A192F] hover:text-[#C6FF00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] lg:justify-self-end"
+                                class="inline-flex min-h-11 w-full items-center justify-center gap-2 justify-self-start border border-[#0A192F] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A192F] transition-colors hover:bg-[#0A192F] hover:text-[#C6FF00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] sm:w-auto lg:justify-self-end"
                             >
                                 Daftar
                                 <span aria-hidden="true">→</span>
@@ -434,14 +435,14 @@ const routineSchedule = [
 
                         <p
                             v-if="filteredSessions.length === 0"
-                            class="border-b border-[#E2E8F0] py-10 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]"
+                            class="border-b border-[#E2E8F0] py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-[#64748B]"
                         >
                             Belum ada sesi untuk level ini. Coba filter lain.
                         </p>
                     </div>
 
                     <p
-                        class="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-[#64748B]"
+                        class="mt-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-[#64748B]"
                     >
                         Pembayaran di lokasi atau transfer · konfirmasi via
                         WhatsApp · batal gratis H-1
@@ -452,20 +453,20 @@ const routineSchedule = [
             <!-- Tournament calendar -->
             <section
                 id="turnamen"
-                class="scroll-mt-16 bg-[#0A192F] py-16 text-[#F8FAFC] sm:py-20"
+                class="scroll-mt-24 bg-[#0A192F] py-16 text-[#F8FAFC] sm:py-20"
             >
-                <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div
                         class="grid gap-6 lg:grid-cols-[1fr_0.7fr] lg:items-end"
                     >
                         <div>
                             <p
-                                class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C6FF00]"
+                                class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C6FF00]"
                             >
                                 02 — Kalender turnamen
                             </p>
                             <h2
-                                class="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.03em] sm:text-5xl"
+                                class="mt-3 text-[28px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-4xl"
                             >
                                 Satu musim,<br />
                                 tiga panggung.
@@ -473,14 +474,14 @@ const routineSchedule = [
                         </div>
                         <div class="lg:justify-self-end lg:pb-1">
                             <p
-                                class="max-w-sm text-sm leading-relaxed text-[#CBD5E1]"
+                                class="max-w-sm text-[15px] leading-relaxed text-[#CBD5E1] sm:text-base"
                             >
                                 Kategori Bronze, Silver, dan Gold ditentukan
                                 dari level pemain. Juara tiap event mendapat
                                 poin musiman menuju final Season 04.
                             </p>
                             <p
-                                class="mt-3 inline-flex items-center gap-2 border border-white/15 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60"
+                                class="mt-3 inline-flex items-center gap-2 border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60"
                             >
                                 <span
                                     class="inline-block h-1.5 w-1.5 bg-[#C6FF00]"
@@ -494,37 +495,39 @@ const routineSchedule = [
                     <!-- Featured tournament -->
                     <article
                         v-if="featuredTournament"
-                        class="mt-9 grid border border-white/20 bg-[#0D2138] lg:grid-cols-[190px_1fr_250px]"
+                        class="mt-10 grid border border-white/20 bg-[#0D2138] lg:grid-cols-[190px_1fr_250px]"
                     >
                         <div
                             class="flex flex-col justify-between bg-[#C6FF00] p-5 text-[#0A192F] sm:p-6"
                         >
                             <div
-                                class="flex items-center justify-between gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em]"
+                                class="flex items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em]"
                             >
                                 <span>Featured</span>
                                 <span>{{ featuredTournament.category }}</span>
                             </div>
-                            <div class="mt-10 lg:mt-16">
+                            <div
+                                class="mt-5 flex items-baseline gap-3 sm:mt-8 sm:block lg:mt-10"
+                            >
                                 <p
-                                    class="font-mono text-[10px] uppercase tracking-[0.18em]"
+                                    class="font-mono text-[11px] uppercase tracking-[0.18em]"
                                 >
                                     {{ featuredTournament.day }}
                                 </p>
                                 <p
-                                    class="text-7xl font-black leading-none tabular-nums tracking-[-0.06em]"
+                                    class="text-5xl font-black leading-none tabular-nums tracking-[-0.04em] sm:text-6xl"
                                 >
                                     {{ featuredTournament.date }}
                                 </p>
                                 <p
-                                    class="mt-1 font-mono text-[11px] uppercase tracking-[0.2em]"
+                                    class="font-mono text-xs uppercase tracking-[0.2em] sm:mt-1"
                                 >
                                     {{ featuredTournament.month }}
                                     {{ featuredTournament.year }}
                                 </p>
                             </div>
                             <p
-                                class="mt-8 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em]"
+                                class="mt-5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] sm:mt-8"
                             >
                                 Drawing 30 menit sebelum sesi pertama
                             </p>
@@ -532,21 +535,21 @@ const routineSchedule = [
 
                         <div class="p-6 sm:p-8">
                             <p
-                                class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C6FF00]"
+                                class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C6FF00]"
                             >
                                 {{ featuredTournament.edition }}
                             </p>
                             <h3
-                                class="mt-2 text-4xl font-black uppercase leading-[0.88] tracking-[-0.03em] sm:text-5xl"
+                                class="mt-2 text-[26px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-[32px]"
                             >
                                 {{ featuredTournament.name }}
                             </h3>
-                            <p class="mt-3 text-sm text-[#CBD5E1]">
+                            <p class="mt-3 text-[15px] leading-relaxed text-[#CBD5E1]">
                                 {{ featuredTournament.format }}
                             </p>
 
                             <p
-                                class="mt-7 font-mono text-[9px] uppercase tracking-[0.16em] text-white/45"
+                                class="mt-7 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
                             >
                                 Syarat pendaftaran
                             </p>
@@ -554,7 +557,7 @@ const routineSchedule = [
                                 <li
                                     v-for="requirement in featuredTournament.requirements"
                                     :key="requirement"
-                                    class="flex gap-2.5 border-t border-white/10 py-2 text-[12px] leading-snug text-[#CBD5E1]"
+                                    class="flex gap-2.5 border-t border-white/10 py-2 text-[13px] leading-snug text-[#CBD5E1]"
                                 >
                                     <span
                                         class="font-mono text-[#C6FF00]"
@@ -566,7 +569,7 @@ const routineSchedule = [
                             </ul>
 
                             <p
-                                class="mt-4 font-mono text-[9px] uppercase tracking-[0.1em] text-white/40"
+                                class="mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-white/60"
                             >
                                 {{ featuredTournament.deadline }}
                             </p>
@@ -577,7 +580,7 @@ const routineSchedule = [
                         >
                             <div>
                                 <p
-                                    class="font-mono text-[9px] uppercase tracking-[0.14em] text-white/45"
+                                    class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60"
                                 >
                                     Hadiah total
                                 </p>
@@ -587,14 +590,14 @@ const routineSchedule = [
                                     {{ rupiah(featuredTournament.prize) }}
                                 </p>
                                 <p
-                                    class="mt-3 font-mono text-[9px] uppercase tracking-[0.1em] text-white/45"
+                                    class="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-white/60"
                                 >
                                     Biaya tim
                                     {{ rupiah(featuredTournament.fee) }}
                                 </p>
 
                                 <div
-                                    class="mt-5 flex items-baseline justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-white/60"
+                                    class="mt-5 flex items-baseline justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white/60"
                                 >
                                     <span>Slot terisi</span>
                                     <span class="tabular-nums text-[#F8FAFC]"
@@ -602,7 +605,7 @@ const routineSchedule = [
                                         {{ featuredTournament.quota }}</span
                                     >
                                 </div>
-                                <div class="mt-1.5 h-1 bg-white/15">
+                                <div class="mt-2 h-1 bg-white/15">
                                     <div
                                         class="h-full bg-[#C6FF00]"
                                         :style="{
@@ -619,7 +622,7 @@ const routineSchedule = [
                                 :href="tournamentLink(featuredTournament)"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center gap-2 bg-[#C6FF00] px-5 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:bg-[#d4ff33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2138]"
+                                class="inline-flex min-h-11 items-center justify-center gap-2 bg-[#C6FF00] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:bg-[#d4ff33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2138]"
                             >
                                 Ajukan tim
                                 <span aria-hidden="true">→</span>
@@ -628,7 +631,7 @@ const routineSchedule = [
                     </article>
 
                     <!-- Other tournaments -->
-                    <div class="mt-4 grid gap-4 lg:grid-cols-2">
+                    <div class="mt-6 grid gap-5 lg:grid-cols-2">
                         <article
                             v-for="tournament in otherTournaments"
                             :key="tournament.id"
@@ -641,7 +644,7 @@ const routineSchedule = [
                                     class="flex items-baseline gap-2 sm:block"
                                 >
                                     <p
-                                        class="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45"
+                                        class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
                                     >
                                         {{ tournament.day }}
                                     </p>
@@ -651,42 +654,42 @@ const routineSchedule = [
                                         {{ tournament.date }}
                                     </p>
                                     <p
-                                        class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45"
+                                        class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60"
                                     >
                                         {{ tournament.month }}
                                         {{ tournament.year }}
                                     </p>
                                 </div>
                                 <span
-                                    class="mt-3 inline-block border px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] sm:mt-auto"
+                                    class="mt-3 inline-block border px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] sm:mt-auto"
                                     :class="categoryTone[tournament.category]"
                                 >
                                     {{ tournament.category }}
                                 </span>
                             </div>
 
-                            <div class="flex flex-col p-5">
+                            <div class="flex flex-col p-6">
                                 <p
-                                    class="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C6FF00]"
+                                    class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6FF00]"
                                 >
                                     {{ tournament.edition }}
                                 </p>
                                 <h3
-                                    class="mt-1.5 text-xl font-extrabold uppercase leading-none tracking-tight"
+                                    class="mt-2 text-[20px] font-extrabold uppercase leading-none tracking-tight sm:text-[22px]"
                                 >
                                     {{ tournament.name }}
                                 </h3>
                                 <p
-                                    class="mt-2 font-mono text-[9px] uppercase tracking-[0.08em] text-white/45"
+                                    class="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60"
                                 >
                                     {{ tournament.format }}
                                 </p>
 
-                                <ul class="mt-4">
+                                <ul class="mt-5">
                                     <li
                                         v-for="requirement in tournament.requirements"
                                         :key="requirement"
-                                        class="flex gap-2 border-t border-white/10 py-1.5 text-[11px] leading-snug text-[#CBD5E1]"
+                                        class="flex gap-2 border-t border-white/10 py-2 text-xs leading-snug text-[#CBD5E1]"
                                     >
                                         <span
                                             class="font-mono text-[#C6FF00]"
@@ -701,16 +704,16 @@ const routineSchedule = [
                                     class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"
                                 >
                                     <p
-                                        class="font-mono text-[10px] uppercase tracking-[0.08em] text-white/60"
+                                        class="font-mono text-[11px] uppercase tracking-[0.08em] text-white/60"
                                     >
                                         <span
-                                            class="block text-[9px] text-white/40"
+                                            class="block text-[11px] text-white/60"
                                             >Hadiah</span
                                         >
                                         <span class="text-[#F8FAFC]">{{
                                             rupiah(tournament.prize)
                                         }}</span>
-                                        <span class="text-white/40">
+                                        <span class="text-white/60">
                                             · biaya
                                             {{ rupiah(tournament.fee) }}
                                         </span>
@@ -719,14 +722,14 @@ const routineSchedule = [
                                         :href="tournamentLink(tournament)"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 border-b border-[#C6FF00] pb-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#C6FF00] transition-colors hover:border-white hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
+                                        class="inline-flex items-center gap-1.5 border-b border-[#C6FF00] py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C6FF00] transition-colors hover:border-white hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
                                     >
                                         Daftar
                                         <span aria-hidden="true">→</span>
                                     </a>
                                 </div>
                                 <p
-                                    class="mt-2 font-mono text-[8px] uppercase tracking-[0.1em] text-white/35"
+                                    class="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white/60"
                                 >
                                     {{ tournament.registered }}/{{
                                         tournament.quota
@@ -740,19 +743,19 @@ const routineSchedule = [
             </section>
 
             <!-- Leaderboard -->
-            <section id="leaderboard" class="scroll-mt-16 py-16 sm:py-20">
-                <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+            <section id="leaderboard" class="scroll-mt-24 py-16 sm:py-20">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div
                         class="grid gap-6 lg:grid-cols-[1fr_0.7fr] lg:items-end"
                     >
                         <div>
                             <p
-                                class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#0052CC]"
+                                class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#0052CC]"
                             >
                                 03 — Leaderboard musiman
                             </p>
                             <h2
-                                class="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.03em] sm:text-5xl"
+                                class="mt-3 text-[28px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-4xl"
                             >
                                 Papan skor,<br />
                                 tanpa tebak-tebakan.
@@ -760,14 +763,14 @@ const routineSchedule = [
                         </div>
                         <div class="lg:justify-self-end lg:pb-1">
                             <p
-                                class="max-w-sm text-sm leading-relaxed text-[#475569]"
+                                class="mt-3 max-w-sm text-[15px] leading-relaxed text-[#475569] sm:text-base"
                             >
                                 Poin dari delapan event terakhir. Pemenang
                                 kategori Gold, Silver, dan Bronze masing-masing
                                 mendapat trofi musiman.
                             </p>
                             <div
-                                class="mt-4 flex flex-wrap gap-1.5"
+                                class="mt-4 flex flex-wrap gap-2"
                                 role="group"
                                 aria-label="Filter kategori leaderboard"
                             >
@@ -775,7 +778,7 @@ const routineSchedule = [
                                     v-for="category in categories"
                                     :key="category"
                                     type="button"
-                                    class="border px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+                                    class="inline-flex min-h-11 items-center border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
                                     :class="
                                         activeCategory === category
                                             ? 'border-[#0A192F] bg-[#0A192F] text-[#C6FF00]'
@@ -794,24 +797,24 @@ const routineSchedule = [
                         class="mt-8 overflow-x-auto border border-[#E2E8F0] bg-white"
                     >
                         <table
-                            class="w-full min-w-[720px] border-collapse text-left"
+                            class="w-full border-collapse text-left"
                         >
                             <caption class="sr-only">
                                 Leaderboard pemain PadelSync Season 04
                             </caption>
                             <thead
-                                class="bg-[#F1F5F9] font-mono text-[9px] uppercase tracking-[0.14em] text-[#64748B]"
+                                class="bg-[#F1F5F9] font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]"
                             >
                                 <tr>
-                                    <th class="px-4 py-3 font-bold">Rank</th>
-                                    <th class="py-3 pr-4 font-bold">Tim</th>
-                                    <th class="py-3 pr-4 font-bold">
+                                    <th class="px-3 py-3 font-bold sm:px-4">Rank</th>
+                                    <th class="py-3 pr-3 font-bold sm:pr-4">Tim</th>
+                                    <th class="hidden py-3 pr-4 font-bold sm:table-cell">
                                         Kategori
                                     </th>
-                                    <th class="py-3 pr-4 text-right font-bold">
+                                    <th class="py-3 pr-3 text-right font-bold sm:pr-4">
                                         Poin
                                     </th>
-                                    <th class="py-3 pr-4 text-right font-bold">
+                                    <th class="py-3 pr-3 text-right font-bold sm:pr-4">
                                         Gelar
                                     </th>
                                 </tr>
@@ -827,59 +830,64 @@ const routineSchedule = [
                                             : 'hover:bg-[#F8FAFC]'
                                     "
                                 >
-                                    <td class="px-4 py-5">
+                                    <td class="px-3 py-5 sm:px-4">
                                         <span
                                             class="font-mono text-3xl font-black tabular-nums tracking-[-0.04em]"
                                             :class="
                                                 index === 0
                                                     ? 'text-[#C6FF00]'
-                                                    : 'text-[#CBD5E1]'
+                                                    : 'text-[#64748B]'
                                             "
                                             >{{ pad(index + 1) }}</span
                                         >
                                     </td>
-                                    <td class="py-4 pr-4">
+                                    <td class="py-4 pr-3 sm:pr-4">
                                         <p
                                             class="text-lg font-extrabold uppercase leading-none tracking-tight"
                                         >
                                             {{ row.team }}
                                         </p>
                                         <p
-                                            class="mt-1.5 font-mono text-[8px] uppercase tracking-[0.14em]"
+                                            class="mt-2 font-mono text-[11px] uppercase tracking-[0.14em]"
                                             :class="
                                                 index === 0
-                                                    ? 'text-white/45'
+                                                    ? 'text-white/60'
                                                     : 'text-[#64748B]'
                                             "
                                         >
                                             Season 04 · finalis
                                         </p>
-                                    </td>
-                                    <td class="py-4 pr-4">
                                         <span
-                                            class="inline-block border px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em]"
+                                            class="mt-2 inline-block border px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] sm:hidden"
+                                            :class="categoryTone[row.category]"
+                                            >{{ row.category }}</span
+                                        >
+                                    </td>
+                                    <td class="hidden py-4 pr-4 sm:table-cell">
+                                        <span
+                                            class="inline-block border px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em]"
                                             :class="
                                                 categoryTone[row.category]
                                             "
                                             >{{ row.category }}</span
                                         >
                                     </td>
-                                    <td class="py-4 pr-4 text-right">
+                                    <td class="py-4 pr-3 text-right sm:pr-4">
                                         <span
                                             class="font-mono text-2xl font-bold tabular-nums"
                                             >{{ row.points }}</span
                                         >
                                         <span
-                                            class="ml-1 font-mono text-[8px] uppercase tracking-[0.1em]"
+                                            class="ml-1 font-mono text-[11px] uppercase tracking-[0.1em]"
                                             :class="
                                                 index === 0
-                                                    ? 'text-white/45'
+                                                    ? 'text-white/60'
                                                     : 'text-[#64748B]'
                                             "
                                             >pts</span
                                         >
                                     </td>
-                                    <td class="py-4 pr-4 text-right">
+                                    <td class="py-4 pr-3 text-right sm:pr-4">
                                         <span
                                             class="font-mono text-sm font-bold tabular-nums"
                                             >{{ row.titles }}</span
@@ -891,7 +899,7 @@ const routineSchedule = [
                     </div>
 
                     <p
-                        class="mt-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#64748B]"
+                        class="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#64748B]"
                     >
                         Poin diperbarui setelah setiap final · seri dipecah dari
                         jumlah gelar
@@ -901,23 +909,23 @@ const routineSchedule = [
 
             <!-- Community CTA -->
             <section class="border-t border-[#E2E8F0]">
-                <div class="mx-auto grid max-w-none lg:grid-cols-2">
+                <div class="mx-auto grid max-w-7xl lg:grid-cols-2">
                     <div
                         class="bg-[#C6FF00] px-4 py-14 text-[#0A192F] sm:px-6 sm:py-16 lg:px-8"
                     >
                         <p
-                            class="font-mono text-[10px] uppercase tracking-[0.22em]"
+                            class="font-mono text-[11px] uppercase tracking-[0.22em]"
                         >
                             04 — Komunitas
                         </p>
                         <h2
-                            class="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.03em] sm:text-5xl"
+                            class="mt-3 text-[28px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-4xl"
                         >
                             Datang sendiri.<br />
                             Pulang bawa teman.
                         </h2>
                         <p
-                            class="mt-5 max-w-sm text-sm leading-relaxed text-[#0A192F]/75"
+                            class="mt-5 max-w-sm text-[15px] leading-relaxed text-[#0A192F]/75 sm:text-base"
                         >
                             Grup komunitas PadelSync dipakai untuk cari partner,
                             info slot mendadak, dan update drawing turnamen.
@@ -926,7 +934,7 @@ const routineSchedule = [
                         <div class="mt-7 flex flex-wrap gap-3">
                             <a
                                 href="#mabar"
-                                class="inline-flex items-center gap-2 bg-[#0A192F] px-6 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#C6FF00] transition-colors hover:bg-[#0D2138] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#C6FF00]"
+                                class="inline-flex min-h-11 items-center gap-2 bg-[#0A192F] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C6FF00] transition-colors hover:bg-[#0D2138] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#C6FF00]"
                             >
                                 Pilih sesi terdekat
                                 <span aria-hidden="true">↓</span>
@@ -935,7 +943,7 @@ const routineSchedule = [
                                 :href="communityLink"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 border border-[#0A192F]/25 px-6 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:border-[#0A192F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#C6FF00]"
+                                class="inline-flex min-h-11 items-center gap-2 border border-[#0A192F]/25 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A192F] transition-colors hover:border-[#0A192F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A192F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#C6FF00]"
                             >
                                 Gabung grup
                                 <span aria-hidden="true">↗</span>
@@ -950,12 +958,12 @@ const routineSchedule = [
                             class="flex items-baseline justify-between gap-3 border-b border-white/15 pb-3"
                         >
                             <p
-                                class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C6FF00]"
+                                class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C6FF00]"
                             >
                                 Jadwal tetap
                             </p>
                             <span
-                                class="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40"
+                                class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60"
                                 >Setiap pekan</span
                             >
                         </div>
@@ -969,14 +977,14 @@ const routineSchedule = [
                                     {{ slot.label }}
                                 </dt>
                                 <dd
-                                    class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#CBD5E1]"
+                                    class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#CBD5E1]"
                                 >
                                     {{ slot.day }} · {{ slot.time }}
                                 </dd>
                             </div>
                         </dl>
                         <p
-                            class="mt-5 max-w-sm text-[12px] leading-relaxed text-[#94A3B8]"
+                            class="mt-5 max-w-sm text-[13px] leading-relaxed text-[#94A3B8]"
                         >
                             Jadwal bisa berubah saat ada turnamen. Konfirmasi
                             slot lewat WhatsApp admin sebelum berangkat.
@@ -991,6 +999,36 @@ const routineSchedule = [
 </template>
 
 <style scoped>
+.events-shell {
+    font-family:
+        'Inter',
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+.events-shell h1,
+.events-shell h2,
+.events-shell h3 {
+    font-family:
+        'Plus Jakarta Sans',
+        'Inter',
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+        scroll-behavior: smooth;
+    }
+}
+
 @keyframes ticker-scroll {
     from {
         transform: translateX(0);

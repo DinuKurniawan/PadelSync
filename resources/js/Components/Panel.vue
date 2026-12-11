@@ -11,10 +11,10 @@ defineProps({
     >
         <header class="mb-4 flex items-start justify-between gap-3">
             <div>
-                <h2 class="text-sm font-bold tracking-tight text-slate-900">
+                <h2 class="widget-title text-slate-900">
                     {{ title }}
                 </h2>
-                <p v-if="subtitle" class="mt-0.5 text-xs text-slate-500">
+                <p v-if="subtitle" class="ui-text mt-0.5 text-slate-500">
                     {{ subtitle }}
                 </p>
             </div>

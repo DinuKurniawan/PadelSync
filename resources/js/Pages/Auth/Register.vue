@@ -29,29 +29,29 @@ const submit = () => {
         <Head title="Daftar" />
 
         <template #intro>
-            <h1 class="font-serif text-[clamp(34px,3.4vw,42px)] leading-[1.02] tracking-tight">
+            <h1 class="page-title">
                 Mulai dari<br />
-                <em class="italic text-[#A3E635]">servis pertama.</em>
+                <span class="text-[#A3E635]">servis pertama.</span>
             </h1>
-            <p class="mt-3 text-[14px] text-[#94A3B8]">Buat akun untuk booking lapangan dan mencari lawan.</p>
+            <p class="mt-2 text-[13px] text-[#94A3B8]">Buat akun untuk booking lapangan dan mencari lawan.</p>
         </template>
 
         <p
             v-if="$page.props.flash?.error"
-            class="mb-6 rounded-lg border-l-2 border-[#F87171] bg-[#F87171]/10 px-4 py-3 text-[13px] text-[#F87171]"
+            class="mb-5 rounded-lg border-l-2 border-[#F87171] bg-[#F87171]/10 px-4 py-3 text-[13px] text-[#F87171]"
         >
             {{ $page.props.flash.error }}
         </p>
 
         <GoogleButton />
 
-        <div class="my-7 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.2em] text-[#94A3B8]">
+        <div class="my-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">
             <span class="h-px flex-1 bg-white/15"></span>
             atau email
             <span class="h-px flex-1 bg-white/15"></span>
         </div>
 
-        <form @submit.prevent="submit" class="space-y-5">
+        <form @submit.prevent="submit" class="space-y-4">
             <AuthField
                 id="name"
                 v-model="form.name"
@@ -91,13 +91,13 @@ const submit = () => {
             <button
                 type="submit"
                 :disabled="form.processing"
-                class="h-12 w-full rounded-lg bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
+                class="h-11 w-full rounded-md bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
             >
                 {{ form.processing ? 'Memproses…' : 'Daftar' }}
             </button>
         </form>
 
-        <p class="mt-7 text-center text-[13px] text-[#94A3B8]">
+        <p class="mt-6 text-center text-[13px] text-[#94A3B8]">
             Sudah punya akun?
             <Link :href="route('login')" class="font-medium text-[#06B6D4] hover:text-[#F1F5F9]">
                 Masuk

@@ -81,9 +81,9 @@ export const facilities = [
         description:
             'Coach bersertifikat untuk privat, grup kecil, dan akademi junior. Program disusun per level, dengan evaluasi tiap empat sesi.',
         detail: 'Sesi privat 60 menit untuk satu sampai dua pemain. Grup kecil maksimal empat orang dengan fokus tema per pekan: servis, bandeja, transisi ke net, lalu pola bertahan. Akademi junior dibagi dua kelompok umur.',
-        image: 'https://images.pexels.com/photos/34399237/pexels-photo-34399237.jpeg?auto=compress&cs=tinysrgb&w=1400',
-        width: 1400,
-        height: 933,
+        image: '/images/academy-coaching.webp',
+        width: 1600,
+        height: 1067,
         alt: 'Coach padel mendampingi dua pemain muda di lapangan indoor',
         caption: 'Sesi grup kecil di Court C, Sabtu pagi.',
         specs: [

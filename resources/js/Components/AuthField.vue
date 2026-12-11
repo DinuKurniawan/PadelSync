@@ -45,7 +45,7 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
             <slot name="aside" />
         </div>
 
-        <div class="relative mt-2">
+        <div class="relative mt-1.5">
             <input
                 :id="id"
                 :type="inputType"
@@ -53,8 +53,8 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
                 :autocomplete="autocomplete"
                 :autofocus="autofocus"
                 required
-                class="block w-full rounded-lg border border-white/15 bg-[#0B0F19]/60 px-4 py-3 text-[15px] text-[#F1F5F9] placeholder:text-[#94A3B8]/60 focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4]"
-                :class="type === 'password' && 'pr-12'"
+                class="block h-11 w-full rounded-md border border-white/15 bg-[#0B0F19]/60 px-3.5 text-[14px] text-[#F1F5F9] placeholder:text-[#94A3B8]/60 focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4]"
+                :class="type === 'password' && 'pr-11'"
             />
 
             <button
@@ -62,7 +62,7 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
                 type="button"
                 :aria-label="reveal ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
                 :aria-pressed="reveal"
-                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#94A3B8] transition-colors hover:text-[#F1F5F9] focus-visible:text-[#06B6D4] focus-visible:outline-none"
+                class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[#94A3B8] transition-colors hover:text-[#F1F5F9] focus-visible:text-[#06B6D4] focus-visible:outline-none"
                 @click="reveal = !reveal"
             >
                 <svg
@@ -72,7 +72,7 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.6"
-                    class="h-5 w-5"
+                    class="h-[18px] w-[18px]"
                     aria-hidden="true"
                 >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -85,7 +85,7 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.6"
-                    class="h-5 w-5"
+                    class="h-[18px] w-[18px]"
                     aria-hidden="true"
                 >
                     <path stroke-linecap="round" stroke-linejoin="round" d="m3 3 18 18M10.477 10.477a3 3 0 0 0 4.046 4.046" />
@@ -94,6 +94,6 @@ const inputType = computed(() => (props.type === 'password' && reveal.value ? 't
             </button>
         </div>
 
-        <InputError class="mt-2" :message="error" />
+        <InputError class="mt-1.5" :message="error" />
     </div>
 </template>

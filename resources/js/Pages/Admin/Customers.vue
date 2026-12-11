@@ -298,7 +298,7 @@ function promoDiscount(promo) {
     <AuthenticatedLayout>
         <template #header>
             <div>
-                <h1 class="text-lg font-bold tracking-tight text-slate-900">
+                <h1 class="page-title text-slate-900">
                     Pelanggan & Member
                 </h1>
                 <p class="hidden text-xs text-slate-500 sm:block">

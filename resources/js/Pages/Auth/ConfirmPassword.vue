@@ -25,14 +25,14 @@ const submit = () => {
         <Head title="Konfirmasi kata sandi" />
 
         <template #intro>
-            <h1 class="font-serif text-[clamp(34px,3.4vw,42px)] leading-[1.02] tracking-tight">
+            <h1 class="page-title">
                 Area<br />
-                <em class="italic text-[#A3E635]">terkunci.</em>
+                <span class="text-[#A3E635]">terkunci.</span>
             </h1>
-            <p class="mt-3 text-[14px] text-[#94A3B8]">Konfirmasi kata sandi sebelum melanjutkan.</p>
+            <p class="mt-2 text-[13px] text-[#94A3B8]">Konfirmasi kata sandi sebelum melanjutkan.</p>
         </template>
 
-        <form @submit.prevent="submit" class="space-y-5">
+        <form @submit.prevent="submit" class="space-y-4">
             <AuthField
                 id="password"
                 v-model="form.password"
@@ -46,7 +46,7 @@ const submit = () => {
             <button
                 type="submit"
                 :disabled="form.processing"
-                class="h-12 w-full rounded-lg bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
+                class="h-11 w-full rounded-md bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
             >
                 {{ form.processing ? 'Memeriksa…' : 'Konfirmasi' }}
             </button>

@@ -13,9 +13,14 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                ui: ['Inter', ...defaultTheme.fontFamily.sans],
+                display: [
+                    'Plus Jakarta Sans',
+                    ...defaultTheme.fontFamily.sans,
+                ],
                 serif: ['Instrument Serif', ...defaultTheme.fontFamily.serif],
-                mono: ['IBM Plex Mono', ...defaultTheme.fontFamily.mono],
+                mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
             },
             colors: {
                 canvas: '#F4F6F9',

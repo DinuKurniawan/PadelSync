@@ -19,44 +19,22 @@ const props = defineProps({
 const page = usePage();
 const isLoggedIn = computed(() => Boolean(page.props.auth?.user));
 
-const clubPhotos = {
-    indoor: [
-        {
-            src: 'https://images.pexels.com/photos/35248286/pexels-photo-35248286.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Pemain padel memukul bola di lapangan indoor dengan dinding kaca dan lampu LED',
-            caption: 'Rally malam di bawah lampu LED.',
-        },
-        {
-            src: 'https://images.pexels.com/photos/32896991/pexels-photo-32896991.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Raket padel dan bola di permukaan lapangan biru',
-            caption: 'Sewa raket dan bola tersedia di resepsionis.',
-        },
-    ],
-    semi: [
-        {
-            src: 'https://images.pexels.com/photos/35248286/pexels-photo-35248286.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Pemain padel memukul bola di lapangan beratap dengan dinding kaca',
-            caption: 'Latihan sore di lapangan beratap.',
-        },
-        {
-            src: 'https://images.pexels.com/photos/40327768/pexels-photo-40327768.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Interior kafe modern dengan meja dan lampu gantung',
-            caption: 'Cafe dan lounge untuk jeda antar sesi.',
-        },
-    ],
-    outdoor: [
-        {
-            src: 'https://images.pexels.com/photos/40775997/pexels-photo-40775997.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Bola padel dan bayangan tajam di permukaan turf biru',
-            caption: 'Bola dan bayangan di turf biru.',
-        },
-        {
-            src: 'https://images.pexels.com/photos/40327768/pexels-photo-40327768.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            alt: 'Interior kafe modern dengan meja dan lampu gantung',
-            caption: 'Cafe dan lounge untuk jeda antar sesi.',
-        },
-    ],
-};
+const clubPhotos = [
+    {
+        src: '/images/facility-cafe.avif',
+        alt: 'Interior kafe PadelSync dengan meja dan lampu gantung',
+        caption: 'Cafe dan lounge untuk jeda antar sesi.',
+        width: 1400,
+        height: 933,
+    },
+    {
+        src: '/images/facility-recovery.avif',
+        alt: 'Area recovery dengan matras dan foam roller di lantai kayu',
+        caption: 'Area recovery dan stretching sebelum sesi.',
+        width: 1400,
+        height: 935,
+    },
+];
 
 const indoorDescription =
     'Lapangan indoor ber-AC dengan turf bersertifikat WPT dan cahaya merata dari delapan lampu LED. Suhu dan pantulan bola stabil, jadi permainan terasa sama cepatnya pagi atau malam.';
@@ -72,7 +50,6 @@ const typeMeta = {
         climate: 'AC penuh',
         lighting: 'LED 400 lux',
         ceiling: '6 m',
-        photosKey: 'indoor',
         imageAlt:
             'Lapangan padel indoor dengan turf biru, dinding kaca, dan bean bag di area tunggu',
         imageCaption:
@@ -84,7 +61,6 @@ const typeMeta = {
         climate: 'Kanopi & kipas',
         lighting: 'LED 350 lux',
         ceiling: '6 m',
-        photosKey: 'semi',
         imageAlt:
             'Lapangan padel semi-outdoor beratap kanopi dengan turf biru',
         imageCaption:
@@ -96,7 +72,6 @@ const typeMeta = {
         climate: 'Area terbuka & angin',
         lighting: 'Floodlight 400 lux',
         ceiling: 'Terbuka',
-        photosKey: 'outdoor',
         imageAlt:
             'Lapangan padel outdoor dikelilingi taman dengan turf biru',
         imageCaption: 'Turf biru di bawah langit terbuka.',
@@ -125,8 +100,6 @@ const court = computed(() => {
     };
 });
 
-const courtLetter = computed(() => court.value.name.replace('Court', '').trim());
-
 const pad2 = (value) => String(value).padStart(2, '0');
 
 const gallery = computed(() => [
@@ -135,7 +108,7 @@ const gallery = computed(() => [
         alt: court.value.imageAlt,
         caption: court.value.imageCaption,
     },
-    ...clubPhotos[court.value.photosKey],
+    ...clubPhotos,
 ]);
 
 const activeImage = ref(null);
@@ -310,7 +283,7 @@ const selectDate = (iso) => {
             <!-- Masthead -->
             <div class="border-b border-[#E2E8F0]">
                 <div
-                    class="mx-auto flex max-w-none flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#475569] sm:px-6 lg:px-8"
+                    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#475569] sm:px-6 lg:px-8"
                 >
                     <span class="flex items-center gap-2">
                         <span
@@ -332,7 +305,7 @@ const selectDate = (iso) => {
                 class="border-b border-[#92400E]/30 bg-[#FEF3C7]"
             >
                 <div
-                    class="mx-auto flex max-w-none flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#92400E] sm:px-6 lg:px-8"
+                    class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#92400E] sm:px-6 lg:px-8"
                 >
                     <span class="font-bold">Perawatan</span>
                     <span
@@ -344,7 +317,7 @@ const selectDate = (iso) => {
 
             <!-- Hero -->
             <section
-                class="mx-auto max-w-none px-4 pt-7 pb-10 sm:px-6 lg:px-8 lg:pt-10"
+                class="mx-auto max-w-7xl px-4 pt-7 pb-10 sm:px-6 lg:px-8 lg:pt-10"
             >
                 <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
                     <div class="lg:col-span-8">
@@ -368,30 +341,30 @@ const selectDate = (iso) => {
                         </nav>
 
                         <p
-                            class="mt-8 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0052CC]"
+                            class="mt-8 flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0052CC]"
                         >
+                            <span
+                                class="h-px w-6 bg-[#0052CC]"
+                                aria-hidden="true"
+                            ></span>
                             Lapangan {{ court.index }} — {{ court.type }}
                         </p>
 
                         <h1
-                            class="mt-3 font-black uppercase leading-[0.78] tracking-[-0.055em] text-[clamp(3.75rem,12.5vw,10.5rem)]"
+                            class="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2"
                         >
-                            Court<br />
                             <span
-                                class="mt-1 flex items-end justify-between gap-4 bg-[#0A192F] py-1 pr-2 pl-2 sm:py-2 sm:pr-3 sm:pl-3"
+                                class="text-[clamp(3rem,8vw,5.75rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]"
+                                >{{ court.name }}</span
                             >
-                                <span class="block leading-none text-[#C6FF00]">{{
-                                    courtLetter
-                                }}</span>
-                                <span
-                                    class="mb-1 shrink-0 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-white/60 sm:mb-2 sm:text-[9px]"
-                                    >{{ court.index }} / 06</span
-                                >
-                            </span>
+                            <span
+                                class="mb-1.5 border border-[#0A192F]/20 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#475569]"
+                                >{{ court.index }} / 06</span
+                            >
                         </h1>
 
                         <p
-                            class="mt-7 max-w-2xl text-lg leading-relaxed text-[#334155] sm:text-xl"
+                            class="mt-5 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg"
                         >
                             {{ court.description }}
                         </p>
@@ -454,6 +427,73 @@ const selectDate = (iso) => {
                                 </dd>
                             </div>
                         </dl>
+
+                        <h2 id="foto-utama" class="sr-only">
+                            Foto utama {{ court.name }}
+                        </h2>
+                        <figure class="relative mt-8 sm:mt-10">
+                            <div class="relative border border-[#E2E8F0] p-1.5">
+                                <span
+                                    class="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#0A192F]"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#0A192F]"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#0A192F]"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="pointer-events-none absolute -right-px -bottom-px h-4 w-4 border-r-2 border-b-2 border-[#0A192F]"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <button
+                                    type="button"
+                                    class="group block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2"
+                                    aria-label="Perbesar foto utama"
+                                    @click="activeImage = gallery[0]"
+                                >
+                                    <img
+                                        :src="court.image"
+                                        :alt="court.imageAlt"
+                                        width="960"
+                                        height="636"
+                                        loading="eager"
+                                        decoding="async"
+                                        class="block h-auto w-full transition-opacity group-hover:opacity-95"
+                                    />
+                                </button>
+
+                                <div
+                                    class="pointer-events-none absolute top-5 right-5 hidden rotate-2 border-2 border-[#0A192F] bg-white/95 px-3 py-1.5 sm:block"
+                                    aria-hidden="true"
+                                >
+                                    <p
+                                        class="font-mono text-[8px] font-bold uppercase tracking-[0.16em]"
+                                    >
+                                        Turf WPT
+                                    </p>
+                                    <p
+                                        class="font-mono text-[7px] uppercase tracking-[0.14em] text-[#0052CC]"
+                                    >
+                                        Kaca tempered 12 mm
+                                    </p>
+                                </div>
+                            </div>
+
+                            <figcaption
+                                class="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#475569]"
+                            >
+                                <span
+                                    ><span class="text-[#0F172A]">Fig. 01</span>
+                                    — {{ court.imageCaption }}</span
+                                >
+                                <span>Klik untuk memperbesar</span>
+                            </figcaption>
+                        </figure>
                     </div>
 
                     <!-- Booking docket -->
@@ -513,7 +553,7 @@ const selectDate = (iso) => {
                                         @click="selectDate(date.iso)"
                                     >
                                         <span
-                                            class="text-[8px] uppercase tracking-[0.08em] opacity-70"
+                                            class="text-[9px] uppercase tracking-[0.08em] opacity-70"
                                             >{{ date.weekday }}</span
                                         >
                                         <span
@@ -529,7 +569,7 @@ const selectDate = (iso) => {
                                     class="mt-4"
                                 >
                                     <p
-                                        class="font-mono text-[8px] uppercase tracking-[0.18em] text-[#475569]"
+                                        class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#475569]"
                                     >
                                         {{ group.label }}
                                     </p>
@@ -560,7 +600,7 @@ const selectDate = (iso) => {
                                                 "
                                                 >{{ time }}</span
                                             >
-                                            <span class="text-[8px] opacity-80">
+                                            <span class="text-[9px] tabular-nums opacity-80">
                                                 {{
                                                     isUnavailable(time)
                                                         ? isUnderMaintenance
@@ -618,7 +658,7 @@ const selectDate = (iso) => {
                                     >
                                         <span>{{
                                             canBook
-                                                ? 'Kunci slot ini'
+                                                ? 'Lanjut booking'
                                                 : isUnderMaintenance
                                                   ? 'Sedang perawatan'
                                                   : 'Pilih jam dulu'
@@ -646,83 +686,12 @@ const selectDate = (iso) => {
                 </div>
             </section>
 
-            <!-- Main photograph -->
-            <section
-                class="mx-auto max-w-none px-4 pb-12 sm:px-6 lg:px-8"
-                aria-labelledby="foto-utama"
-            >
-                <h2 id="foto-utama" class="sr-only">Foto utama {{ court.name }}</h2>
-                <figure class="relative">
-                    <div class="relative border border-[#E2E8F0] p-1.5">
-                        <span
-                            class="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#0A192F]"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#0A192F]"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#0A192F]"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="pointer-events-none absolute -right-px -bottom-px h-4 w-4 border-r-2 border-b-2 border-[#0A192F]"
-                            aria-hidden="true"
-                        ></span>
-
-                        <button
-                            type="button"
-                            class="group block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] focus-visible:ring-offset-2"
-                            aria-label="Perbesar foto utama"
-                            @click="activeImage = gallery[0]"
-                        >
-                            <img
-                                :src="court.image"
-                                :alt="court.imageAlt"
-                                width="960"
-                                height="636"
-                                loading="eager"
-                                decoding="async"
-                                class="block h-auto w-full transition-opacity group-hover:opacity-95"
-                            />
-                        </button>
-
-                        <div
-                            class="pointer-events-none absolute top-5 right-5 hidden rotate-2 border-2 border-[#0A192F] bg-white/95 px-3 py-1.5 sm:block"
-                            aria-hidden="true"
-                        >
-                            <p
-                                class="font-mono text-[8px] font-bold uppercase tracking-[0.16em]"
-                            >
-                                Turf WPT
-                            </p>
-                            <p
-                                class="font-mono text-[7px] uppercase tracking-[0.14em] text-[#0052CC]"
-                            >
-                                Cert. 12 mm glass
-                            </p>
-                        </div>
-                    </div>
-
-                    <figcaption
-                        class="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#475569]"
-                    >
-                        <span
-                            ><span class="text-[#0F172A]">Fig. 01</span> —
-                            {{ court.imageCaption }}</span
-                        >
-                        <span>Klik untuk memperbesar</span>
-                    </figcaption>
-                </figure>
-            </section>
-
             <!-- Technical band -->
             <section
                 class="bg-[#0A192F] py-10 text-white sm:py-12"
                 aria-labelledby="spesifikasi"
             >
-                <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div
                         class="flex flex-wrap items-end justify-between gap-3 border-b border-white/20 pb-3"
                     >
@@ -844,7 +813,7 @@ const selectDate = (iso) => {
 
             <!-- Plan + facilities -->
             <section
-                class="mx-auto max-w-none px-4 py-12 sm:px-6 lg:px-8"
+                class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
                 aria-labelledby="denah"
             >
                 <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -1032,7 +1001,7 @@ const selectDate = (iso) => {
 
             <!-- Photo essay -->
             <section
-                class="mx-auto max-w-none px-4 pb-12 sm:px-6 lg:px-8"
+                class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8"
                 aria-labelledby="foto-lapangan"
             >
                 <div
@@ -1069,7 +1038,9 @@ const selectDate = (iso) => {
                             <img
                                 :src="gallery[1].src"
                                 :alt="gallery[1].alt"
-                                loading="eager"
+                                :width="gallery[1].width"
+                                :height="gallery[1].height"
+                                loading="lazy"
                                 decoding="async"
                                 class="block h-auto w-full transition-opacity group-hover:opacity-95"
                             />
@@ -1095,7 +1066,9 @@ const selectDate = (iso) => {
                             <img
                                 :src="gallery[2].src"
                                 :alt="gallery[2].alt"
-                                loading="eager"
+                                :width="gallery[2].width"
+                                :height="gallery[2].height"
+                                loading="lazy"
                                 decoding="async"
                                 class="block h-auto w-full transition-opacity group-hover:opacity-95"
                             />
@@ -1115,7 +1088,7 @@ const selectDate = (iso) => {
 
             <!-- FAQ -->
             <section
-                class="mx-auto max-w-none px-4 pb-12 sm:px-6 lg:px-8"
+                class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8"
                 aria-labelledby="faq"
             >
                 <div class="grid gap-8 border-t border-[#0A192F]/15 pt-6 lg:grid-cols-12">
@@ -1182,7 +1155,7 @@ const selectDate = (iso) => {
 
             <!-- Other courts -->
             <section
-                class="mx-auto max-w-none px-4 pb-16 sm:px-6 lg:px-8"
+                class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8"
                 aria-labelledby="lapangan-lain"
             >
                 <div

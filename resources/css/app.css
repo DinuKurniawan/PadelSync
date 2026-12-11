@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    /* App UI type scale — design system §3.B.2 */
+    .page-title {
+        @apply font-display text-2xl font-bold leading-[1.25] tracking-[-0.02em];
+    }
+
+    .widget-title {
+        @apply font-display text-base font-semibold leading-[1.4] tracking-[-0.01em];
+    }
+
+    .kpi-number {
+        @apply font-display text-[28px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums;
+    }
+
+    .ui-text {
+        @apply text-sm leading-[1.5];
+    }
+
+    /* Dashboard tables: 13px cells, 12px uppercase headers */
+    .app-ui thead th {
+        @apply text-[12px] font-semibold uppercase leading-[1.3] tracking-[0.04em];
+    }
+
+    .app-ui tbody td {
+        @apply text-[13px] leading-[1.4];
+    }
+}

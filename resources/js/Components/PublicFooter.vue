@@ -9,8 +9,9 @@ const contact = {
 const explore = [
     { label: 'Lapangan & fasilitas', href: '/fasilitas' },
     { label: 'Harga & keanggotaan', href: '/harga' },
-    { label: 'Coaching & akademi', href: '/akademi' },
+    { label: 'Pelatihan & kelas', href: '/akademi' },
     { label: 'Turnamen & komunitas', href: '/event' },
+    { label: 'Tentang & FAQ', href: '/tentang' },
     { label: 'Lokasi & kontak', href: '/#tentang' },
 ];
 </script>
@@ -18,7 +19,7 @@ const explore = [
 <template>
     <footer class="bg-[#0A192F] text-[#94A3B8]">
         <div
-            class="mx-auto grid max-w-none gap-10 border-t border-white/10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8"
+            class="mx-auto grid max-w-7xl gap-10 border-t border-white/10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8"
         >
             <div>
                 <a href="/" class="inline-block">
@@ -73,7 +74,7 @@ const explore = [
 
         <div class="border-t border-white/10">
             <div
-                class="mx-auto flex max-w-none flex-wrap items-center justify-between gap-3 px-4 py-6 font-mono text-[10px] uppercase tracking-[0.16em] sm:px-6 lg:px-8"
+                class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 font-mono text-[10px] uppercase tracking-[0.16em] sm:px-6 lg:px-8"
             >
                 <p>© {{ year }} PadelSync. All rights reserved.</p>
                 <p>Built for players, by players.</p>

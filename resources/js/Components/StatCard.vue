@@ -41,7 +41,7 @@ const tones = {
             </span>
         </div>
         <p class="mt-4 text-xs font-medium text-slate-500">{{ label }}</p>
-        <p class="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+        <p class="kpi-number mt-0.5 text-slate-900">
             {{ value }}
         </p>
         <div class="mt-auto pt-3">

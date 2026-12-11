@@ -39,7 +39,7 @@ const submit = () => {
         <template #intro>
             <Link
                 href="/"
-                class="mb-6 inline-flex self-start items-center gap-2 text-[13px] text-[#94A3B8] transition-colors hover:text-[#F1F5F9] focus-visible:text-[#06B6D4] focus-visible:outline-none"
+                class="mb-4 inline-flex self-start items-center gap-2 text-[13px] text-[#94A3B8] transition-colors hover:text-[#F1F5F9] focus-visible:text-[#06B6D4] focus-visible:outline-none"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -54,29 +54,29 @@ const submit = () => {
                 </svg>
                 Kembali ke beranda
             </Link>
-            <h1 class="font-serif text-[clamp(34px,3.4vw,42px)] leading-[1.02] tracking-tight">
+            <h1 class="page-title">
                 Kembali ke<br />
-                <em class="italic text-[#A3E635]">lapangan.</em>
+                <span class="text-[#A3E635]">lapangan.</span>
             </h1>
-            <p class="mt-3 text-[14px] text-[#94A3B8]">Masuk untuk melanjutkan sesi Anda di PadelSync.</p>
+            <p class="mt-2 text-[13px] text-[#94A3B8]">Masuk untuk melanjutkan sesi Anda di PadelSync.</p>
         </template>
 
         <p
             v-if="status"
-            class="mb-6 rounded-lg border-l-2 border-[#A3E635] bg-[#A3E635]/10 px-4 py-3 text-[13px] text-[#A3E635]"
+            class="mb-5 rounded-lg border-l-2 border-[#A3E635] bg-[#A3E635]/10 px-4 py-3 text-[13px] text-[#A3E635]"
         >
             {{ status }}
         </p>
 
         <GoogleButton />
 
-        <div class="my-7 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.2em] text-[#94A3B8]">
+        <div class="my-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">
             <span class="h-px flex-1 bg-white/15"></span>
             atau email
             <span class="h-px flex-1 bg-white/15"></span>
         </div>
 
-        <form @submit.prevent="submit" class="space-y-5">
+        <form @submit.prevent="submit" class="space-y-4">
             <AuthField
                 id="email"
                 v-model="form.email"
@@ -106,7 +106,7 @@ const submit = () => {
                 </template>
             </AuthField>
 
-            <label class="flex items-center gap-3 pt-1 text-[13px] text-[#94A3B8]">
+            <label class="flex items-center gap-2.5 text-[13px] text-[#94A3B8]">
                 <input
                     type="checkbox"
                     v-model="form.remember"
@@ -118,13 +118,13 @@ const submit = () => {
             <button
                 type="submit"
                 :disabled="form.processing"
-                class="h-12 w-full rounded-lg bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
+                class="h-11 w-full rounded-md bg-[#A3E635] text-[14px] font-semibold text-[#0B0F19] transition-colors hover:bg-[#BEF264] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161E2E] disabled:opacity-50"
             >
                 {{ form.processing ? 'Memproses…' : 'Masuk' }}
             </button>
         </form>
 
-        <p class="mt-7 text-center text-[13px] text-[#94A3B8]">
+        <p class="mt-6 text-center text-[13px] text-[#94A3B8]">
             Belum punya akun?
             <Link :href="route('register')" class="font-medium text-[#06B6D4] hover:text-[#F1F5F9]">
                 Daftar

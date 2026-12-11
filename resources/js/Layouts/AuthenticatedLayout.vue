@@ -135,7 +135,7 @@ const today = new Date().toLocaleDateString('id-ID', {
 </script>
 
 <template>
-    <div class="min-h-screen bg-canvas">
+    <div class="app-ui min-h-screen bg-canvas">
         <div
             v-if="menuOpen"
             class="fixed inset-0 z-30 bg-slate-900/30 backdrop-blur-sm lg:hidden"
@@ -255,7 +255,7 @@ const today = new Date().toLocaleDateString('id-ID', {
 
                     <div class="min-w-0 flex-1">
                         <slot name="header">
-                            <h1 class="text-lg font-bold tracking-tight text-slate-900">
+                            <h1 class="page-title text-slate-900">
                                 Dashboard
                             </h1>
                         </slot>
