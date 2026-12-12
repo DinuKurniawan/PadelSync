@@ -9,7 +9,10 @@ use App\Models\OperatingHour;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -157,7 +160,7 @@ class SettingController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', Password::defaults()],
             'role' => ['required', Rule::in($this->staffRoles())],
         ]);
 
@@ -193,10 +196,15 @@ class SettingController extends Controller
             ]);
         }
 
-        $staff->update([
+        $staff->forceFill([
             'role' => $data['role'],
             'is_active' => $data['is_active'],
-        ]);
+            ...(! $data['is_active'] ? ['remember_token' => Str::random(60)] : []),
+        ])->save();
+
+        if (! $data['is_active']) {
+            DB::table('sessions')->where('user_id', $staff->id)->delete();
+        }
 
         return back()->with('success', "Akses {$staff->name} diperbarui.");
     }

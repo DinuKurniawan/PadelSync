@@ -112,7 +112,7 @@ class AdminSettingsTest extends TestCase
             ->post('/admin/settings/staff', [
                 'name' => 'Kasir Depan',
                 'email' => 'kasir@padsync.test',
-                'password' => 'password',
+                'password' => 'Password123',
                 'role' => UserRole::FrontDesk->value,
             ])
             ->assertSessionHasNoErrors();

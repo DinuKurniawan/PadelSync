@@ -21,11 +21,36 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
+            'password' => 'Password123',
+            'password_confirmation' => 'Password123',
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_registration_requires_letters_and_numbers_in_password(): void
+    {
+        $response = $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'weak@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertSessionHasErrors('password');
+        $this->assertGuest();
+    }
+
+    public function test_unverified_user_cannot_access_verified_dashboard(): void
+    {
+        $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'verify@example.com',
+            'password' => 'Password123',
+            'password_confirmation' => 'Password123',
+        ]);
+
+        $this->get('/dashboard')->assertRedirect(route('verification.notice'));
     }
 }

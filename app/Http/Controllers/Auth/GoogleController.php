@@ -63,9 +63,18 @@ class GoogleController extends Controller
         $user = User::where('google_id', $googleId)->first()
             ?? User::firstOrNew(['email' => $profile->json('email')]);
 
+        if ($user->exists && ! $user->is_active) {
+            return $this->failed('Akun ini sedang dinonaktifkan.');
+        }
+
         // Never move an account to a second Google identity.
         if ($user->google_id && $user->google_id !== $googleId) {
             return $this->failed('Email ini sudah tertaut ke akun Google lain.');
+        }
+
+        // Prevent pre-account takeover via unverified local accounts.
+        if ($user->exists && ! $user->google_id && ! $user->hasVerifiedEmail()) {
+            return $this->failed('Email ini belum terverifikasi. Masuk dengan kata sandi lalu verifikasi email terlebih dahulu.');
         }
 
         $user->google_id = $googleId;

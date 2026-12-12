@@ -5,7 +5,9 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Tests\TestCase;
 
 class PasswordResetTest extends TestCase
@@ -59,8 +61,8 @@ class PasswordResetTest extends TestCase
             $response = $this->post('/reset-password', [
                 'token' => $notification->token,
                 'email' => $user->email,
-                'password' => 'password',
-                'password_confirmation' => 'password',
+                'password' => 'Password123',
+                'password_confirmation' => 'Password123',
             ]);
 
             $response
@@ -69,5 +71,60 @@ class PasswordResetTest extends TestCase
 
             return true;
         });
+    }
+
+    public function test_forgot_password_returns_generic_status_for_unknown_email(): void
+    {
+        Notification::fake();
+
+        $response = $this->post('/forgot-password', ['email' => 'unknown@example.com']);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status', __(Password::RESET_LINK_SENT));
+
+        Notification::assertNothingSent();
+    }
+
+    public function test_reset_password_revokes_existing_sessions(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        DB::table('sessions')->insert([
+            'id' => 'stale-session',
+            'user_id' => $user->id,
+            'ip_address' => '10.0.0.2',
+            'user_agent' => 'Chrome',
+            'payload' => 'payload',
+            'last_activity' => now()->timestamp,
+        ]);
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
+            $this->post('/reset-password', [
+                'token' => $notification->token,
+                'email' => $user->email,
+                'password' => 'Password123',
+                'password_confirmation' => 'Password123',
+            ])->assertRedirect(route('login'));
+
+            return true;
+        });
+
+        $this->assertDatabaseMissing('sessions', ['id' => 'stale-session']);
+    }
+
+    public function test_forgot_password_is_rate_limited(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/forgot-password', ['email' => "user{$i}@example.com"])
+                ->assertRedirect();
+        }
+
+        $this->post('/forgot-password', ['email' => 'extra@example.com'])
+            ->assertTooManyRequests();
     }
 }

@@ -68,6 +68,13 @@ const submit = () => {
             {{ status }}
         </p>
 
+        <p
+            v-if="$page.props.flash?.error"
+            class="mb-5 rounded-lg border-l-2 border-[#F87171] bg-[#F87171]/10 px-4 py-3 text-[13px] text-[#F87171]"
+        >
+            {{ $page.props.flash.error }}
+        </p>
+
         <GoogleButton />
 
         <div class="my-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">

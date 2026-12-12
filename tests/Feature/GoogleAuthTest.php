@@ -84,4 +84,35 @@ class GoogleAuthTest extends TestCase
         $this->assertGuest();
         $this->assertDatabaseMissing('users', ['email' => 'budi@gmail.com']);
     }
+
+    public function test_callback_rejects_inactive_user(): void
+    {
+        User::factory()->create([
+            'email' => 'budi@gmail.com',
+            'google_id' => 'google-123',
+            'is_active' => false,
+        ]);
+        $this->fakeGoogle();
+
+        $response = $this->withSession(['google_oauth_state' => 'state-ok'])
+            ->get('/auth/google/callback?state=state-ok&code=abc');
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHas('error');
+        $this->assertGuest();
+    }
+
+    public function test_callback_rejects_unverified_existing_local_account(): void
+    {
+        $user = User::factory()->unverified()->create(['email' => 'budi@gmail.com']);
+        $this->fakeGoogle();
+
+        $response = $this->withSession(['google_oauth_state' => 'state-ok'])
+            ->get('/auth/google/callback?state=state-ok&code=abc');
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHas('error');
+        $this->assertGuest();
+        $this->assertNull($user->fresh()->google_id);
+    }
 }

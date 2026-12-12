@@ -14,15 +14,15 @@
 
 ---
 
-Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3** dengan autentikasi email/kata sandi maupun Google OAuth, tiga peran (`admin`, `front-desk`, `customer`), halaman publik (beranda, fasilitas, harga, akademi, tentang, event, detail lapangan), dasbor member, serta konsol admin untuk lapangan, pelanggan, akademi, turnamen, CMS, dan pengaturan klub. Seluruh UI memakai design system kustom: palet biru–hijau, tipografi Instrument Serif + Figtree, grafik SVG, dan aset brand PadelSync.
+Aplikasi klub padel berbasis **Laravel + Inertia + Vue 3** dengan autentikasi email/kata sandi maupun Google OAuth, tiga peran (`admin`, `front-desk`, `customer`), halaman publik (beranda, fasilitas, harga, akademi, tentang, event, detail lapangan), dasbor member, serta konsol admin untuk lapangan, pelanggan, akademi, turnamen, CMS, dan pengaturan klub. Seluruh UI memakai design system kustom: palet biru–hijau, tipografi Inter, Plus Jakarta Sans, Instrument Serif, dan JetBrains Mono, grafik SVG, serta aset brand PadelSync.
 
 ## Fitur
 
 | Area | Fitur |
 |---|---|
-| Autentikasi | Registrasi, login, logout, verifikasi email, lupa/reset kata sandi, konfirmasi kata sandi |
-| Google OAuth | Login Google 2.0 dengan state anti-CSRF, verifikasi email, penautan akun via email |
-| Peran & akses | `admin` (owner), `front-desk` (jadwal & booking), `customer`; middleware `admin` dan `owner` |
+| Autentikasi | Registrasi, login, logout, verifikasi email, lupa/reset kata sandi (respons anti-enumerasi, token 30 menit), konfirmasi kata sandi, pencabutan sesi saat ganti/reset sandi |
+| Google OAuth | Login Google 2.0 dengan state anti-CSRF, cek status aktif, proteksi pre-account takeover pada akun belum terverifikasi |
+| Keamanan & akses | Peran `admin` (owner), `front-desk`, `customer`; middleware `admin`, `owner`, dan `EnsureUserIsActive` (auto-logout akun nonaktif); rate limit auth & login per akun/IP |
 | Halaman publik | Beranda, fasilitas, harga lapangan & add-on, akademi, tentang/FAQ, event, detail enam lapangan |
 | CMS | Konten hero, banner, fasilitas, aturan klub, dan FAQ yang dapat diedit dari admin |
 | Dasbor member | Tiket booking berikutnya dengan QR, hitung mundur, saldo jam, aksi cepat |
@@ -125,7 +125,7 @@ Redirect URI harus terdaftar di Google Cloud Console.
 | Pengaturan & akses | `Pages/Admin/Settings.vue` | `owner` | Tabel `operating_hours`, `holidays`, `users` |
 | Keuangan | `Pages/Admin/Finance.vue` | `owner` | UI demo |
 
-Layout terautentikasi ada di `Layouts/AuthenticatedLayout.vue`; navbar/footer publik di `PublicNavbar.vue` dan `PublicFooter.vue`. Tema warna (`brand`, `accent`, `canvas`, `status`) didefinisikan di `tailwind.config.js`.
+Layout terautentikasi ada di `Layouts/AuthenticatedLayout.vue`; navbar/footer publik di `PublicNavbar.vue` dan `PublicFooter.vue`. Tema warna (`brand`, `accent`, `canvas`, `status`), tipografi (`Inter`, `Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`), dan skala tipografi UI didefinisikan di `tailwind.config.js` serta `resources/css/app.css`.
 
 ## Entity Relationship Diagram
 
@@ -365,17 +365,18 @@ flowchart TD
     C1 --> F[Verifikasi email]
     F --> G[Login]
 
-    D --> D1{Kredensial valid?}
+    D --> D1{Kredensial valid & akun aktif?}
     D1 -- Tidak --> D2[Tampilkan error] --> D
     D1 -- Ya --> G
 
     E --> E1[Redirect ke Google + state]
     E1 --> E2[Callback: tukar code jadi token]
-    E2 --> E3{State valid dan email terverifikasi?}
+    E2 --> E3{State valid, email terverifikasi & aktif?}
     E3 -- Tidak --> E4[Redirect login + pesan error] --> D
-    E3 -- Ya --> E5{google_id atau email cocok?}
+    E3 -- Ya --> E5{google_id atau email terverifikasi cocok?}
     E5 -- Akun baru --> E6[Buat user, role customer]
     E5 -- Akun lama --> E7[Tautkan google_id]
+    E5 -- Lokal belum verifikasi --> E4
     E6 --> G
     E7 --> G
 
@@ -402,10 +403,11 @@ flowchart TD
 | GET | `/akademi` | — | Pelatih dan sesi akademi |
 | GET | `/tentang` | — | Tentang klub, aturan, FAQ |
 | GET | `/event` | — | Turnamen dan komunitas |
-| GET | `/auth/google`, `/auth/google/callback` | `guest` | OAuth Google |
-| GET/POST | `/login`, `/register` | `guest` | Autentikasi email |
-| GET/POST | `/forgot-password`, `/reset-password/{token}` | `guest` | Reset kata sandi |
-| GET | `/verify-email`, `/verify-email/{id}/{hash}` | `auth` | Verifikasi email |
+| GET | `/auth/google`, `/auth/google/callback` | `guest`, `throttle:20,1` | OAuth Google |
+| GET/POST | `/login`, `/register` | `guest` (`POST /register`: `throttle:6,1`) | Autentikasi email |
+| GET/POST | `/forgot-password`, `/reset-password/{token}`, `/reset-password` | `guest` (`POST`: `throttle:5,1`) | Reset kata sandi |
+| GET/POST | `/verify-email`, `/verify-email/{id}/{hash}`, `/email/verification-notification` | `auth` | Verifikasi & kirim ulang email |
+| GET/POST | `/confirm-password`, `POST /logout` | `auth` | Konfirmasi sandi & logout |
 
 ### Member
 
@@ -423,8 +425,8 @@ flowchart TD
 
 | Method | URI | Middleware | Keterangan |
 |---|---|---|---|
-| GET | `/admin` | `admin` | Dasbor admin; front desk dialihkan ke `/admin/bookings` |
-| GET | `/admin/bookings` | `admin` | Jadwal booking (UI demo) |
+| GET | `/admin` | `auth`, `verified`, `admin` | Dasbor admin; front desk dialihkan ke `/admin/bookings` |
+| GET | `/admin/bookings` | `auth`, `verified`, `admin` | Jadwal booking (UI demo) |
 | GET/POST/PUT/PATCH/DELETE | `/admin/courts`, `/admin/courts/{court}`, `/admin/courts/{court}/status` | `admin`, `owner` | Lapangan dan tarif |
 | GET/POST/PUT/PATCH/DELETE | `/admin/add-ons`, `/admin/add-ons/{addOn}` | `admin`, `owner` | Add-on |
 | GET/PUT | `/admin/cms`, `/admin/cms/{section}` | `admin`, `owner` | CMS hero/banner/fasilitas/aturan/FAQ |
@@ -433,7 +435,7 @@ flowchart TD
 | GET | `/admin/finance` | `admin`, `owner` | Keuangan (UI demo) |
 | GET/PUT/POST/DELETE | `/admin/settings`, `/admin/settings/hours`, `/admin/settings/holidays`, `/admin/settings/staff` | `admin`, `owner` | Operasional dan akses staf |
 
-Middleware `admin` mengizinkan `admin` dan `front-desk`; middleware `owner` hanya mengizinkan `admin`.
+Middleware global `EnsureUserIsActive` otomatis mengeluarkan pengguna yang dinonaktifkan. Middleware `admin` mengizinkan `admin` dan `front-desk`; middleware `owner` hanya mengizinkan `admin`.
 
 ## Status Implementasi
 
@@ -462,11 +464,13 @@ vendor/bin/pint --dirty --format agent
 
 | Lokasi | Isi |
 |---|---|
+| `design_system_specification_padel_booking_web_app.md` | Spesifikasi design system, tipografi, komponen, dan token UI |
 | `docs/brand/padelsync-brand-guide.md` | Panduan logo, warna, grid, varian, ukuran minimum |
 | `public/images/brand/` | Symbol, lockup, wordmark, app icon, favicon/PWA set |
 | `docs/color-pallete/` | Palet halaman publik dan autentikasi |
 | `resources/js/data/site-content.js` | Nilai default konten CMS |
 | `resources/js/data/facilities.js` | Data fasilitas statis |
+| `resources/js/data/events.js` | Data open play, turnamen, dan leaderboard statis |
 
 ---
 
